@@ -1,4 +1,8 @@
-<section class="hero" (pointermove)="light($event)" (pointerleave)="release()">
+@if (intro()) {
+  <app-intro (reveal)="waiting.set(false)" (done)="intro.set(false)" />
+}
+
+<section class="hero" [class.waiting]="waiting()" (pointermove)="light($event)" (pointerleave)="release()">
   <div #art class="art" aria-hidden="true">
     <img class="dim" src="./assets/Media/Img/estatuas.webp" alt="" width="1024" height="1536" fetchpriority="high">
     <img class="lit" src="./assets/Media/Img/estatuas.webp" alt="" width="1024" height="1536">

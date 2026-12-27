@@ -1,0 +1,3 @@
+<video #video [src]="src" muted playsinline preload="auto" aria-hidden="true"
+  (timeupdate)="progress()" (ended)="finish()" (error)="finish()"></video>
+<button type="button">Saltar</button>

@@ -1,0 +1,38 @@
+:host {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ink);
+  transition: opacity 0.8s ease-out;
+}
+:host(.leaving) { opacity: 0; pointer-events: none; }
+
+video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100vw, 177.8svh);
+  aspect-ratio: 16 / 9;
+  max-width: none;
+  translate: -50% -50%;
+  /* Funde los bordes del video con el fondo. */
+  mask-image: linear-gradient(transparent, #000 10% 78%, transparent 90%);
+  transition: transform 0.9s var(--ease);
+}
+:host(.leaving) video { transform: scale(1.12); }
+
+button {
+  position: absolute;
+  right: var(--gutter);
+  bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  margin-right: -0.75rem;
+  color: var(--stone);
+  transition: color 0.2s;
+}
+button:hover { color: var(--ivory); }
+
+/* En vertical el logo ocupa casi todo el ancho sin cortarse. */
+@media (orientation: portrait) { video { width: 290vw; } }

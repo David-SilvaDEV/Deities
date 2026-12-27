@@ -1,17 +1,32 @@
-import { Component, ElementRef, viewChild } from '@angular/core';
+import { Component, ElementRef, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Intro } from '../intro/intro';
 import { Artis } from '../artis/artis';
 import { MusicCard } from '../music-card/music-card';
 import { Bodycontacto } from '../Vistas/bodycontacto/bodycontacto';
 import { TRACKS } from '../../data/tracks';
 
+/** La apertura sale al entrar a la web, no cada vez que se vuelve al inicio. */
+let introPending = true;
+
+function takeIntro(): boolean {
+  const show =
+    introPending &&
+    !location.hash &&
+    (window.matchMedia?.('(prefers-reduced-motion: no-preference)').matches ?? false);
+  introPending = false;
+  return show;
+}
+
 @Component({
   selector: 'app-body',
-  imports: [RouterLink, Artis, MusicCard, Bodycontacto],
+  imports: [RouterLink, Intro, Artis, MusicCard, Bodycontacto],
   templateUrl: './body.html',
   styleUrl: './body.css',
 })
 export class Body {
+  readonly intro = signal(takeIntro());
+  readonly waiting = signal(this.intro());
   readonly tracks = TRACKS.slice(0, 8);
   private readonly art = viewChild.required<ElementRef<HTMLElement>>('art');
 
