@@ -1,51 +1,34 @@
-import { Component, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router'; // 👈 Importamos ActivatedRoute para leer el fragment (#id)
-import { FlipBtn } from '../flip-btn/flip-btn';
+import { Component, ElementRef, viewChild } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Artis } from '../artis/artis';
-import { MusicComponent } from "../music/music";
-import { Bodynosotros } from '../Vistas/bodynosotros/bodynosotros';
+import { MusicCard } from '../music-card/music-card';
+import { Bodycontacto } from '../Vistas/bodycontacto/bodycontacto';
+import { TRACKS } from '../../data/tracks';
 
 @Component({
   selector: 'app-body',
-  imports: [FlipBtn, Artis, Bodynosotros],
+  imports: [RouterLink, Artis, MusicCard, Bodycontacto],
   templateUrl: './body.html',
   styleUrl: './body.css',
 })
-export class Body implements AfterViewInit {
+export class Body {
+  readonly tracks = TRACKS.slice(0, 8);
+  private readonly art = viewChild.required<ElementRef<HTMLElement>>('art');
 
-  @ViewChild('bannerVideo') videoRef!: ElementRef<HTMLVideoElement>;
-
-  // 👇 Inyectamos ActivatedRoute para poder detectar el fragment de la URL
-  constructor(private route: ActivatedRoute) {}
-
-  ngAfterViewInit() {
-    const video = this.videoRef.nativeElement;
-    video.muted = true;
-    video.load();
-    
-    const tryPlay = () => {
-      video.play().catch(() => {});
-    };
-
-    if (video.readyState >= 2) {
-      tryPlay();
-    } else {
-      video.addEventListener('loadeddata', tryPlay, { once: true });
-    }
-
-    // 👇 Escuchamos si la URL tiene un fragment (ej: #artistas)
-    this.route.fragment.subscribe(fragment => {
-      if (fragment) {
-        // 👇 Busca el elemento con ese id y hace scroll suave hasta él
-        document.getElementById(fragment)?.scrollIntoView({ behavior: 'smooth' });
-      }
-    });
+  /** Con ratón, la luz sigue al cursor. En pantallas táctiles recorre las estatuas sola. */
+  light(event: PointerEvent) {
+    if (event.pointerType !== 'mouse') return;
+    const el = this.art().nativeElement;
+    const box = el.getBoundingClientRect();
+    el.classList.add('held');
+    el.style.setProperty('--lx', `${((event.clientX - box.left) / box.width) * 100}%`);
+    el.style.setProperty('--ly', `${((event.clientY - box.top) / box.height) * 100}%`);
   }
 
-  onVideoEnd(event: Event) {
-    const video = event.target as HTMLVideoElement;
-    video.currentTime = video.duration;
-    video.pause();
+  release() {
+    const el = this.art().nativeElement;
+    el.classList.remove('held');
+    el.style.removeProperty('--lx');
+    el.style.removeProperty('--ly');
   }
-
 }

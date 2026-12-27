@@ -1,13 +1,17 @@
 import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 import { Header } from '../header/header';
 import { Footer } from '../footer/footer';
-import { RouterOutlet } from '@angular/router';
+import { Player } from '../player/player';
 
 @Component({
   selector: 'app-layout',
-  standalone: true,   // ⭐ ESTA LÍNEA FALTABA
-  imports: [Header, Footer, RouterOutlet],
+  imports: [Header, Footer, Player, RouterOutlet],
   templateUrl: './layout.html',
-  styleUrl: './layout.css',
 })
-export class Layout {}
+export class Layout {
+  skip(event: Event, main: HTMLElement) {
+    event.preventDefault();
+    main.focus();
+  }
+}

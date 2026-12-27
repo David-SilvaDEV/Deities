@@ -1,59 +1,78 @@
-.video-banner {
-  position: relative;
-  width: 100%;
-  height: 60vh; /* pantalla completa */
-  overflow: hidden;
-  background-color: black;
- 
-}
+/* Portada: una luz revela las estatuas */
+.hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; }
 
-.banner-video {
+.art {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  min-width: 50%;
-  min-height: 50%;
-  width: 60%; 
-  transform: translate(-50%, -50%);
-  object-fit: cover;
-  z-index: 1;
-   /* border: red 2px solid  */
+  inset: 0 0 auto;
+  height: 78%;
+  --lx: 58%;
+  --ly: 34%;
+  --lr: clamp(210px, 46vmin, 560px);
+  mask-image: linear-gradient(#000 62%, transparent);
+  animation: open 1.8s var(--ease) both, wander 16s 1.8s ease-in-out infinite;
+  transition: --lx 0.6s var(--ease), --ly 0.6s var(--ease);
+}
+.art.held { animation: open 1.8s var(--ease) both; }
+.art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
+.dim { opacity: 0.36; }
+.lit { filter: brightness(1.55); mask-image: radial-gradient(circle var(--lr) at var(--lx) var(--ly), #000 25%, transparent); }
+
+@keyframes open { from { --lr: 0px; } }
+@keyframes wander {
+  0%, 100% { --lx: 58%; --ly: 34%; }
+  30% { --lx: 24%; --ly: 26%; }
+  65% { --lx: 72%; --ly: 66%; }
 }
 
-/* Oscurecer un poco el video */
-.overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 2;
+.copy { position: relative; width: 100%; padding: 50svh var(--gutter) clamp(2.5rem, 8svh, 6rem); }
+h1 { max-width: 11ch; font-size: clamp(2.5rem, min(11.5vw, 12svh), 6rem); letter-spacing: -0.04em; line-height: 0.98; }
+.copy p { margin-top: 1.25rem; font-size: clamp(1.125rem, 1.6vw, 1.375rem); color: #d3ccbf; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+@media (orientation: landscape) {
+  .hero { align-items: center; }
+  .art {
+    inset: 0 0 0 auto;
+    width: min(64%, 130svh);
+    height: 100%;
+    mask-image: linear-gradient(90deg, transparent, #000 28%), linear-gradient(#000 75%, transparent);
+    mask-composite: intersect;
+  }
+  .copy { padding-block: calc(var(--bar) + 1.5rem) 2rem; }
+  h1 { font-size: clamp(2.25rem, min(6.6vw, 14svh), 6rem); }
 }
 
-/* CONTENEDOR DEL BOTÓN */
-.banner-content {
-  position: absolute; /* 👈 CLAVE */
-  inset: 0;           /* 👈 ocupa todo el banner */
-  z-index: 3;
-
-  display: flex;
-  justify-content: center; /* centro horizontal */
-  align-items: center;     /* centro vertical */
-
-  pointer-events: none; /* opcional */
+/* Música */
+.music { padding-block: 0 var(--section); }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; padding-inline: var(--gutter); }
+.head .link { padding-block: 0.6rem; }
+.shelf {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(11.5rem, 24vw, 19rem);
+  gap: clamp(1rem, 2vw, 2rem);
+  margin-top: clamp(1.5rem, 4vw, 3.5rem);
+  padding: 0.5rem var(--gutter) 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: thin;
+  scrollbar-color: #4a443c transparent;
 }
+.shelf li { scroll-snap-align: start; }
+.shelf:focus-visible { outline-offset: -2px; }
 
-/* Permite click solo al botón */
-.banner-content app-flip-btn {
-  pointer-events: auto;
-  transform: translateY(-30px); /* 👈 súbelo */
-}
+/* Nosotros */
+.about { display: grid; align-items: center; }
+.about img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; mask-image: linear-gradient(#000 70%, transparent); }
+.about > div { padding: 1.5rem var(--gutter) 0; }
+.about h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.125rem, 11.5vw, 2.75rem); letter-spacing: -0.03em; }
+.about p { margin: 1.25rem 0 2rem; font-size: clamp(1.125rem, 1.6vw, 1.375rem); color: #d3ccbf; max-width: 30ch; }
 
-.redes{
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-html {
-  scroll-behavior: smooth;
+@media (min-width: 48rem) {
+  .about { grid-template-columns: 1.15fr 1fr; }
+  .about h2 { font-size: clamp(2.75rem, 6vw, 5.5rem); }
+  .about img { mask-image: linear-gradient(90deg, #000 65%, transparent); }
+  .about > div { padding-block: 3rem; padding-left: clamp(1.5rem, 4vw, 4rem); }
 }

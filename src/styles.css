@@ -1,10 +1,112 @@
-/* You can add global styles to this file, and also import other style files */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@import '@fontsource-variable/inter/opsz.css';
+@import '@fontsource-variable/newsreader/opsz.css';
+
+:root {
+  --ink: #050505;
+  --ink-raised: #12110f;
+  --line: #2b2824;
+  --ivory: #f1ebdf;
+  --stone: #a9a195;
+  --bronze: #c39a63;
+  --bronze-deep: #8a6233;
+
+  --sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --serif: 'Newsreader Variable', 'New York', Georgia, serif;
+
+  --gutter: max(clamp(1.25rem, 5vw, 5rem), env(safe-area-inset-left), env(safe-area-inset-right));
+  --section: clamp(5rem, 12vw, 10rem);
+  --bar: 4rem;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: dark;
 }
 
+/* Registradas para que el navegador pueda animar la luz de la portada. */
+@property --lx { syntax: '<percentage>'; inherits: true; initial-value: 58%; }
+@property --ly { syntax: '<percentage>'; inherits: true; initial-value: 34%; }
+@property --lr { syntax: '<length>'; inherits: true; initial-value: 340px; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--bar);
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--bronze-deep) var(--ink);
+}
+
+/* En monitores grandes todo crece en proporción. */
+@media (min-width: 1800px) { html { font-size: clamp(100%, 0.9vw, 200%); } }
+
 body {
-  overflow-x: hidden;
+  background: var(--ink);
+  color: var(--ivory);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  letter-spacing: -0.011em;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img, iframe { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+ul { list-style: none; }
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.035em; line-height: 1.04; text-wrap: balance; }
+p { text-wrap: pretty; }
+
+::selection { background: var(--bronze); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--bronze); outline-offset: 4px; border-radius: 4px; }
+
+.title { font-size: clamp(2.5rem, 7vw, 5.5rem); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.7rem 1.5rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s var(--ease);
+}
+.btn:active { transform: scale(0.97); }
+.btn-solid { background: var(--ivory); color: var(--ink); }
+.btn-line { border: 1px solid #6d655a; }
+@media (hover: hover) {
+  .btn-solid:hover { background: var(--bronze); }
+  .btn-line:hover { border-color: var(--ivory); }
+}
+
+.link {
+  color: var(--bronze);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.2s;
+}
+.link:hover { text-decoration-color: currentColor; }
+
+.skip {
+  position: fixed;
+  z-index: 100;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--ivory);
+  color: var(--ink);
+  transform: translateY(-200%);
+}
+.skip:focus { transform: none; }
+
+::view-transition-group(*) { animation-duration: 0.35s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

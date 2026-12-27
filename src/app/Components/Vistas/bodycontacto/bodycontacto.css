@@ -1,0 +1,32 @@
+section { display: grid; padding-block: var(--section); }
+section.page { padding-top: var(--bar); min-height: 100svh; align-items: center; }
+
+img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 78%;
+  filter: brightness(1.6) contrast(1.08);
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+section > div { padding: 1.5rem var(--gutter) 0; }
+p { margin-top: 1.25rem; color: #d3ccbf; font-size: 1.125rem; }
+.mail {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding-block: 0.4rem;
+  font-size: clamp(1.375rem, 2.5vw, 2.125rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  transition: color 0.2s;
+}
+.mail:hover { color: var(--bronze); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.status { min-height: 1.5em; font-size: 0.9375rem; color: var(--bronze); }
+
+@media (min-width: 48rem) {
+  section { grid-template-columns: 1fr 1fr; align-items: center; }
+  section > div { padding-block: 2rem; padding-left: clamp(1rem, 3vw, 3rem); }
+  img { aspect-ratio: 2 / 3; max-height: 100svh; object-position: 50% 60%; mask-image: linear-gradient(90deg, #000 80%, transparent), linear-gradient(transparent, #000 8% 88%, transparent); mask-composite: intersect; }
+}

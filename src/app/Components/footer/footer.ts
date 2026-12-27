@@ -1,13 +1,13 @@
 import { Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { RouterLink } from '@angular/router';
+import { CONTACTO } from '../../data/contacto';
 
 @Component({
   selector: 'app-footer',
-  standalone: true,
-  imports: [RouterModule],
+  imports: [RouterLink],
   templateUrl: './footer.html',
   styleUrl: './footer.css',
 })
 export class Footer {
-
+  readonly contacto = CONTACTO;
 }

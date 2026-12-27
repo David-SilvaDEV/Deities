@@ -1,136 +1,64 @@
-/* =========================
-   RESET BÁSICO
-   ========================= */
-body{
-  margin: 0;
-  padding-top: 10vh; /* espacio para header fijo */
-  overflow-x: hidden;
-}
-
-/* =========================
-   HEADER CONTAINER (FIJO)
-   ========================= */
-.header-container{
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-
-  background-color: #000000;
-  color: #ffffff;
-  height: 10vh;
-  padding: 0 20px;
-
+.bar {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 1000;
-}
-
-/* =========================
-   LOGO
-   ========================= */
-.logo{
+  z-index: 50;
+  inset: 0 0 auto;
+  height: var(--bar);
+  padding-inline: var(--gutter);
   display: flex;
   align-items: center;
-  padding-left: 20px;
+  justify-content: space-between;
+  background: rgb(5 5 5 / 0.78);
+  backdrop-filter: blur(18px);
+  view-transition-name: barra;
 }
 
-.logo img{
-  display: block;
-  height: 40px;
-}
+.brand { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; }
+.brand img { filter: brightness(1.6); }
+.brand span { font-family: var(--serif); font-weight: 600; font-size: 1.25rem; letter-spacing: 0.06em; }
 
-/* =========================
-   TITLE
-   ========================= */
-.title{
-  text-align: center;
-  font-family: "Anton", sans-serif;
-}
+.wide { display: none; gap: 2.25rem; font-size: 0.9375rem; }
+.wide a { padding-block: 0.75rem; color: #d3ccbf; transition: color 0.2s; }
+.wide a:hover { color: var(--ivory); }
+.wide a.on { color: var(--bronze); }
 
-.title h1{
-  margin: 0;
-  font-size: 1.8rem;
-  letter-spacing: 6px;
+.toggle { position: relative; width: 2.75rem; height: 2.75rem; margin-right: -0.625rem; }
+.toggle span {
+  position: absolute;
+  left: 0.625rem;
+  right: 0.625rem;
+  top: calc(50% - 0.75px);
+  height: 1.5px;
+  background: var(--ivory);
+  transform: translateY(-4px);
+  transition: transform 0.3s var(--ease);
 }
+.toggle span + span { transform: translateY(4px); }
+.toggle.open span { transform: rotate(45deg); }
+.toggle.open span + span { transform: rotate(-45deg); }
 
-/* =========================
-   NAV DESKTOP
-   ========================= */
-.nav-links{
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-}
-
-/* =========================
-   HAMBURGER
-   ========================= */
-.mobile{
-  display: none;
-  justify-self: end;
-}
-
-/* =========================
-   MOBILE MENU (OVERLAY)
-   ========================= */
-.mobile-menu{
+.sheet {
   position: fixed;
-  top: 0;
-  right: 0;
-  width: 260px;
-  height: 100vh;
-
-  background: rgba(0,0,0,0.96);
-  backdrop-filter: blur(10px);
-  padding: 100px 20px;
-
-  transform: translateX(100%);
-  opacity: 0;
-  pointer-events: none;
-
-  transition: all 0.3s ease;
-  z-index: 900;
+  z-index: 40;
+  inset: 0;
+  overflow-y: auto;
+  padding: calc(var(--bar) + 1.5rem) var(--gutter) 2rem;
+  display: flex;
+  flex-direction: column;
+  background: var(--ink);
+  clip-path: inset(0 0 100%);
+  visibility: hidden;
+  transition: clip-path 0.4s var(--ease), visibility 0s 0.4s;
+}
+.sheet.open { clip-path: inset(0); visibility: visible; transition: clip-path 0.4s var(--ease); }
+.sheet a {
+  padding-block: 0.8rem;
+  font-size: clamp(1.75rem, 9vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
 }
 
-.mobile-menu.open{
-  transform: translateX(0);
-  opacity: 1;
-  pointer-events: auto;
-}
-
-/* =========================
-   LINKS
-   ========================= */
-a{
-  color: #ffffff;
-  text-decoration: none;
-}
-
-/* =========================
-   RESPONSIVE
-   ========================= */
-@media (max-width: 768px){
-
-  body{
-    padding-top: 70px; /* altura real del header en mobile */
-  }
-
-  .header-container{
-    grid-template-columns: auto 1fr auto;
-    height: 70px;
-  }
-
-  .title{
-    justify-self: center;
-  }
-
-  .nav-links{
-    display: none;
-  }
-
-  .mobile{
-    display: block;
-  }
+@media (min-width: 48rem) {
+  .wide { display: flex; }
+  .toggle, .sheet { display: none; }
 }

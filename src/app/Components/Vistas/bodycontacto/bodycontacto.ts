@@ -1,0 +1,23 @@
+import { Component, input, signal } from '@angular/core';
+import { CONTACTO } from '../../../data/contacto';
+
+@Component({
+  selector: 'app-bodycontacto',
+  templateUrl: './bodycontacto.html',
+  styleUrl: './bodycontacto.css',
+})
+export class Bodycontacto {
+  /** 1 cuando es una página propia, 2 cuando va dentro del inicio. */
+  readonly heading = input<1 | 2>(1);
+  readonly contacto = CONTACTO;
+  readonly status = signal('');
+
+  async copy() {
+    try {
+      await navigator.clipboard.writeText(this.contacto.correo);
+      this.status.set('Correo copiado');
+    } catch {
+      this.status.set('No se pudo copiar. Mantén presionado el correo para copiarlo.');
+    }
+  }
+}

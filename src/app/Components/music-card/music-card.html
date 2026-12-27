@@ -1,0 +1,11 @@
+<button type="button" class="cover" [class.selected]="selected()" [attr.aria-pressed]="selected()"
+  [attr.aria-label]="'Escuchar ' + track().name + ', de ' + track().artist" (click)="player.play(track())">
+  <img [src]="small()" [srcset]="small() + ' 300w, ' + large() + ' 640w'"
+    sizes="(min-width: 64rem) 20rem, 45vw" alt="" width="300" height="300" loading="lazy">
+  <span class="play">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.6.6 0 0 0 .92.5l10.6-6.8a.6.6 0 0 0 0-1L8.92 4.7A.6.6 0 0 0 8 5.2z" /></svg>
+  </span>
+</button>
+<h3>{{ track().name }}</h3>
+<p>{{ track().artist }}</p>
+<a class="link" [href]="url()" target="_blank" rel="noopener" [attr.aria-label]="'Abrir ' + track().name + ' en Spotify'">Abrir en Spotify</a>

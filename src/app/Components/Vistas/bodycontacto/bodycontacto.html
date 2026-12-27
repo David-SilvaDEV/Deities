@@ -1,0 +1,17 @@
+<section [class.page]="heading() === 1">
+  <img src="./assets/Media/Img/contacto.webp" alt="Dos esculturas con los ojos vendados y la palabra Deities entre ellas" width="900" height="1350" loading="lazy">
+  <div>
+    @if (heading() === 1) {
+      <h1 class="title">Contacto</h1>
+    } @else {
+      <h2 class="title">Contacto</h2>
+    }
+    <p>Puedes comunicarte con nosotros a través de:</p>
+    <a class="mail" [href]="'mailto:' + contacto.correo">deitiescompany<wbr>&#64;gmail.com</a>
+    <div class="actions">
+      <button type="button" class="btn btn-solid" (click)="copy()">Copiar correo</button>
+      <a class="btn btn-line" [href]="contacto.instagram" target="_blank" rel="noopener">Instagram {{ contacto.instagramUsuario }}</a>
+    </div>
+    <p class="status" role="status">{{ status() }}</p>
+  </div>
+</section>

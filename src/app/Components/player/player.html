@@ -1,0 +1,10 @@
+@if (player.current(); as track) {
+  <aside aria-label="Reproductor">
+    <iframe [src]="src()" [title]="'Reproductor de Spotify: ' + track.name" height="80"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    <button type="button" aria-label="Cerrar reproductor" (click)="player.close()">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+  </aside>
+  <div class="space"></div>
+}

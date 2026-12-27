@@ -1,20 +1,39 @@
-<section class="video-banner">
-  <video #bannerVideo autoplay muted playsinline preload="auto" class="banner-video" (ended)="onVideoEnd($event)">
-    <source src="./assets/Media/Videos/Body/Deitiesvideo1.mp4" type="video/mp4">
-  </video>
-
-  <div class="overlay"></div>
-
-  <div class="banner-content">
-    <app-flip-btn></app-flip-btn>
+<section class="hero" (pointermove)="light($event)" (pointerleave)="release()">
+  <div #art class="art" aria-hidden="true">
+    <img class="dim" src="./assets/Media/Img/estatuas.webp" alt="" width="1024" height="1536" fetchpriority="high">
+    <img class="lit" src="./assets/Media/Img/estatuas.webp" alt="" width="1024" height="1536">
+  </div>
+  <div class="copy">
+    <h1>La identidad no se impone. Se revela.</h1>
+    <p>Nuestros sonidos. Nuestra visión.</p>
+    <div class="actions">
+      <a class="btn btn-solid" routerLink="/music">Escuchar música</a>
+      <a class="btn btn-line" routerLink="/" fragment="artistas">Ver artistas</a>
+    </div>
   </div>
 </section>
-<div class="artistas-section" id="artistas">
-  <app-artis></app-artis>
-</div>
 
-<div class="redes">
-  <a href="https://www.instagram.com/deities.col/?hl=es" target="_blank">
-    <img src="./assets/Media/Img/iconos/ig-logo (1).webp" alt="logo-instagram" width="25px">
-  </a>
-</div>
+<app-artis id="artistas" />
+
+<section class="music" aria-labelledby="t-musica">
+  <div class="head">
+    <h2 id="t-musica" class="title">Música</h2>
+    <a class="link" routerLink="/music">Ver toda la música</a>
+  </div>
+  <ul class="shelf" tabindex="0" aria-label="Canciones, desplázate hacia los lados">
+    @for (item of tracks; track item.id) {
+      <li><app-music-card [track]="item" /></li>
+    }
+  </ul>
+</section>
+
+<section class="about">
+  <img src="./assets/Media/Img/galeria.webp" alt="Galería de estatuas clásicas intervenidas con el nombre Deities" width="1024" height="1024" loading="lazy">
+  <div>
+    <h2>Deities es renacimiento.</h2>
+    <p>Es el momento en que el arte se convierte en espejo.</p>
+    <a class="btn btn-line" routerLink="/nosotros">Conocer Deities</a>
+  </div>
+</section>
+
+<app-bodycontacto [heading]="2" />

@@ -1,151 +1,31 @@
-/* ============================= */
-/* SECCIÓN NOSOTROS */
-/* ============================= */
+.top { position: relative; height: min(100svh, 62rem); min-height: 22rem; display: flex; align-items: flex-end; overflow: hidden; }
+.top img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 52%;
+  mask-image: linear-gradient(#000 45%, transparent 96%);
+}
+h1 { position: relative; padding: 0 var(--gutter) 2rem; }
 
-.nosotros {
-    position: relative; /* Permite usar ::before correctamente */
-    
-    /* Altura mínima de pantalla */
-    min-height: 100vh;
-  
-    /* Imagen de fondo (ruta correcta para Angular en deploy) */
-    background: url('../../../../../src/assets/Media/Img/nosotros-fondo.webp');
-    background-size: cover;
-  
-    /* Centramos el contenido */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  
-    /* Espaciado superior para que no choque con header fijo */
-    padding: 120px 20px 80px 20px;
-  
-    color: #ffffff;
-    overflow: hidden;
+.manifesto {
+  max-width: 60rem;
+  margin-inline: auto;
+  padding: clamp(3rem, 8vw, 7rem) var(--gutter) var(--section);
+  font-family: var(--serif);
+  font-size: clamp(1.625rem, 3.9vw, 3rem);
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+}
+p + p { margin-top: clamp(3rem, 9vw, 7rem); }
+.last { color: var(--bronze); }
+
+/* El texto se ilumina al llegar a él. Sin soporte, se lee completo desde el inicio. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    p { animation: illuminate linear both; animation-timeline: view(); animation-range: entry 30% cover 42%; }
   }
-  
-  
-  /* ============================= */
-  /* CAPA OSCURA SOBRE LA IMAGEN */
-  /* ============================= */
-  
-  .nosotros::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-  
-    /* Degradado oscuro elegante */
-    background: linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0.85),
-      rgba(0, 0, 0, 0.75),
-      rgba(0, 0, 0, 0.85)
-    );
-  
-    z-index: 0;
-  }
-  
-  
-  /* ============================= */
-  /* CONTENEDOR INTERNO */
-  /* ============================= */
-  
-  .contenedor {
-    position: relative; /* Para estar encima del overlay */
-    z-index: 1;
-  
-    max-width: 900px;
-    width: 100%;
-    text-align: center;
-  
-    /* Animación suave de entrada */
-    animation: fadeInUp 1.4s ease-out;
-  }
-  
-  
-  /* ============================= */
-  /* TÍTULO */
-  /* ============================= */
-  
-  .nosotros h2 {
-    font-size: 3rem;
-    margin-bottom: 40px;
-    letter-spacing: 4px;
-    font-weight: 700;
-    text-transform: uppercase;
-  }
-  
-  
-  /* ============================= */
-  /* PÁRRAFOS */
-  /* ============================= */
-  
-  .nosotros p {
-    font-size: 1.15rem;
-    line-height: 1.9;
-    margin-bottom: 22px;
-    font-weight: 300;
-  }
-  
-  .nosotros strong {
-    font-weight: 600;
-  }
-  
-  
-  /* ============================= */
-  /* FRASE FINAL DESTACADA */
-  /* ============================= */
-  
-  .frase-final {
-    margin-top: 35px;
-    font-size: 1.3rem;
-    font-weight: 500;
-    letter-spacing: 1px;
-  }
-  
-  
-  /* ============================= */
-  /* ANIMACIÓN */
-  /* ============================= */
-  
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(40px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  
-  
-  /* ============================= */
-  /* RESPONSIVE - TABLET Y MÓVIL */
-  /* ============================= */
-  
-  @media (max-width: 768px) {
-  
-    .nosotros {
-      /* Evita problemas de vh en móviles */
-      min-height: auto;
-  
-      /* Más espacio arriba si el header es fijo */
-      padding: 140px 20px 60px 20px;
-    }
-  
-    .nosotros h2 {
-      font-size: 2rem;
-      letter-spacing: 2px;
-    }
-  
-    .nosotros p {
-      font-size: 1rem;
-      line-height: 1.7;
-    }
-  
-    .frase-final {
-      font-size: 1.1rem;
-    }
-  }
-  
+}
+@keyframes illuminate { from { opacity: 0.25; } }

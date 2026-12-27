@@ -1,42 +1,16 @@
-<footer class="ds-footer">
-
-    <!-- IMAGEN DECORATIVA -->
-    <img 
-      src="./assets/Media/Img/footer/banner9.webp"
-      alt="Deities visual"
-      class="ds-footer__image"
-    >
-  
-    <!-- CONTENIDO -->
-    <div class="ds-footer__container">
-  
-      <!-- BRAND -->
-      <div class="ds-footer__brand">
-        <img src="./assets/Media/Img/Logos/logoDS-.webp" alt="Deities Logo">
-        <span>DEITIES</span>
-      </div>
-  
-      <!-- LINKS -->
-      <nav class="ds-footer__links">
-        <a routerLink="/" fragment="artistas">Artistas</a>
-        <a routerLink="/music" fragment="music-section">Música</a>
-        <a routerLink="/nosotros">Nosotros</a>
-        <a href="#">Contacto</a>
-      </nav>
-  
-      <!-- SOCIAL -->
-      <div class="ds-footer__social">
-        <a href="#" aria-label="Instagram">IG</a>
-        <a href="#" aria-label="YouTube">YT</a>
-        <a href="#" aria-label="Spotify">SP</a>
-      </div>
-  
-    </div>
-  
-    <!-- COPYRIGHT -->
-    <div class="ds-footer__bottom">
-      © 2026 Deities Records. All rights reserved.
-    </div>
-  
-  </footer>
-  
+<footer>
+  <div class="art" aria-hidden="true">
+    <img src="./assets/Media/Img/footer/david.webp" alt="" width="1584" height="396" loading="lazy">
+  </div>
+  <div class="content">
+    <p class="mark">DEITIES</p>
+    <nav aria-label="Pie de página">
+      <a routerLink="/" fragment="artistas">Artistas</a>
+      <a routerLink="/music">Música</a>
+      <a routerLink="/nosotros">Nosotros</a>
+      <a routerLink="/contacto">Contacto</a>
+      <a [href]="contacto.instagram" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+    <p class="legal">© 2026 Deities Records. Todos los derechos reservados.</p>
+  </div>
+</footer>

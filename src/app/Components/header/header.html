@@ -1,32 +1,26 @@
-<link rel="stylesheet" href="/src/fonst/titulo1.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<header class="bar">
+  <a class="brand" routerLink="/" aria-label="Deities, inicio" (click)="close()">
+    <img src="./assets/Media/Img/Logos/logo-ds.webp" alt="" width="36" height="35">
+    <span>DEITIES</span>
+  </a>
 
-<header class="header-container">
-
-  <div class="logo"> 
-    <img src="./assets/Media/Img/Logos/logoDS-.webp" alt="Deities Logo" height="40">
-  </div>
-
-  <div class="title">
-    <a  routerLink="/"><h1>DEITIES</h1></a>
-  </div>
-
-  <!-- navegación desktop -->
-  <nav class="nav-links desktop">
-    <app-botones></app-botones>
+  <nav class="wide" aria-label="Principal">
+    <a routerLink="/" fragment="artistas">Artistas</a>
+    <a routerLink="/music" routerLinkActive="on" ariaCurrentWhenActive="page">Música</a>
+    <a routerLink="/nosotros" routerLinkActive="on" ariaCurrentWhenActive="page">Nosotros</a>
+    <a routerLink="/contacto" routerLinkActive="on" ariaCurrentWhenActive="page">Contacto</a>
   </nav>
 
-  <!-- botón hamburguesa -->
-  <app-hamburger
-    class="mobile"
-    (menuToggle)="toggleMenu($event)">
-  </app-hamburger>
-
+  <button #toggle class="toggle" type="button" aria-controls="menu"
+    [class.open]="open()" [attr.aria-expanded]="open()"
+    [attr.aria-label]="open() ? 'Cerrar menú' : 'Abrir menú'" (click)="open.set(!open())">
+    <span></span><span></span>
+  </button>
 </header>
 
-<!-- menú lateral mobile -->
-<nav class="mobile-menu" [class.open]="menuOpen">
-  <app-botones></app-botones>
+<nav id="menu" class="sheet" aria-label="Menú" [class.open]="open()" [inert]="!open()">
+  <a routerLink="/" fragment="artistas" (click)="close()">Artistas</a>
+  <a routerLink="/music" (click)="close()">Música</a>
+  <a routerLink="/nosotros" (click)="close()">Nosotros</a>
+  <a routerLink="/contacto" (click)="close()">Contacto</a>
 </nav>

@@ -1,70 +1,22 @@
-/* =========================
-   SECCIÓN ARTISTAS
-   ========================= */
-   .artists-section{
-    position: relative;
-    width: 100%;
-    height: 100vh; /* pantalla completa */
-    background-image: url('../../../assets/Media/Img/artissection.webp');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-  
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    
+:host { display: block; padding: var(--section) var(--gutter); }
 
-  }
-  
-  /* =========================
-     OVERLAY OSCURO
-     ========================= */
-  .artists-overlay{
-    position: absolute;
-    inset: 0;
-    background: rgba(61, 61, 61, 0.55);
-    z-index: 1;
-   
-    
-    
-  }
-  
-  /* =========================
-     CONTENIDO
-     ========================= */
-     .artists-content{
-        position: relative;
-        z-index: 2;
-      
-        width: 100%;
-        height: 100%;
-      
-        display: flex;
-        flex-direction: column;
-        align-items: center;        /* centra horizontal */
-        justify-content: flex-start;/* controla vertical */
-      
-        padding-top: 80px;          /* 👈 AQUÍ subes el título */
-        color: #ffffff;
-      }
-  
-  .artists-content h2{
-    font-size: 3rem;
-    letter-spacing: 6px;
-    font-family: "Anton", sans-serif;
-    margin-bottom: 10px;
-    transform: translateY(-35px); /* 👈 AQUÍ */
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+ul { display: grid; gap: 3.5rem clamp(1.25rem, 3vw, 3rem); margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.plate { overflow: hidden; aspect-ratio: 10 / 9; background: var(--ink-raised); }
+.plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  transition: transform 1s var(--ease), filter 0.6s;
+}
+h3 { margin-top: 1.25rem; font-size: clamp(2rem, 4.4vw, 3.75rem); }
+p { margin-top: 0.4rem; font-size: 1.125rem; color: var(--stone); }
 
-
-  }
-  
-  .artists-content p{
-    font-size: 1.1rem;
-    opacity: 0.85;
-    font-family: 'Cinzel', serif;
-    
-  }
-  
+@media (hover: hover) {
+  .plate img { filter: grayscale(1) contrast(1.05); }
+  li:hover img { filter: none; transform: scale(1.03); }
+}
+@media (min-width: 40rem) {
+  ul { grid-template-columns: 1fr 1fr; }
+  li + li { margin-top: clamp(3rem, 9vw, 9rem); }
+}
