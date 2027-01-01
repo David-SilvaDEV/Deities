@@ -47,9 +47,25 @@ describe('Deities', () => {
     const player = TestBed.inject(PlayerService);
     player.play(TRACKS[0]);
     await fixture.whenStable();
-    expect(fixture.nativeElement.querySelector('iframe').src).toContain(TRACKS[0].id);
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.querySelector('app-player aside')?.textContent).toContain(TRACKS[0].name);
+    el.querySelector<HTMLButtonElement>('[aria-label^="Siguiente canción"]')!.click();
+    await fixture.whenStable();
+    expect(el.querySelector('app-player aside')?.textContent).toContain(TRACKS[1].name);
     player.close();
     await fixture.whenStable();
-    expect(fixture.nativeElement.querySelector('iframe')).toBeNull();
+    expect(el.querySelector('app-player aside')).toBeNull();
+  });
+
+  it('anterior y siguiente recorren la lista y dan la vuelta', () => {
+    const player = TestBed.inject(PlayerService);
+    const queue = TRACKS.filter((t) => t.artist.includes('Joyd'));
+    player.play(queue[0], queue);
+    player.previous();
+    expect(player.current()).toBe(queue.at(-1));
+    player.next();
+    expect(player.current()).toBe(queue[0]);
+    player.next();
+    expect(player.current()).toBe(queue[1]);
   });
 });

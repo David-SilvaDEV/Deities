@@ -1,10 +1,44 @@
 @if (player.current(); as track) {
-  <aside aria-label="Reproductor">
-    <iframe [src]="src()" [title]="'Reproductor de Spotify: ' + track.name" height="80"
-      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-    <button type="button" aria-label="Cerrar reproductor" (click)="player.close()">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-    </button>
+  <aside aria-label="Reproductor" [class.video]="track.youtube">
+    <div class="media" #media></div>
+    <div class="panel">
+      <div class="info" aria-live="polite">
+        <strong>{{ track.name }}</strong>
+        @if (failed()) {
+          <span>No se pudo reproducir. <a class="link" [href]="url(track)" target="_blank" rel="noopener">Abrir en Spotify</a></span>
+        } @else {
+          <span>{{ track.artist }}</span>
+        }
+      </div>
+      <div class="controls">
+        <button type="button" aria-label="Canción anterior" (click)="skip('previous')">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM19 5.6v12.8a.6.6 0 0 1-.93.5L8.9 12.5a.6.6 0 0 1 0-1l9.17-6.4a.6.6 0 0 1 .93.5z" /></svg>
+        </button>
+        <button type="button" class="main" [attr.aria-label]="state().playing ? 'Pausar' : 'Reproducir'" (click)="toggle()">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+            @if (state().playing) {
+              <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
+            } @else {
+              <path d="M8 5.2v13.6a.6.6 0 0 0 .92.5l10.6-6.8a.6.6 0 0 0 0-1L8.92 4.7A.6.6 0 0 0 8 5.2z" />
+            }
+          </svg>
+        </button>
+        <button type="button" [attr.aria-label]="'Siguiente canción: ' + player.following()?.name" (click)="skip('next')">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM5 5.6v12.8a.6.6 0 0 0 .93.5l9.17-6.4a.6.6 0 0 0 0-1L5.93 5.1A.6.6 0 0 0 5 5.6z" /></svg>
+        </button>
+        <button type="button" aria-label="Cerrar reproductor" (click)="player.close()">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+      @if (track.youtube) {
+        <div class="progress">
+          <span>{{ clock(state().position) }}</span>
+          <input type="range" min="0" step="1" aria-label="Avanzar en la canción" [max]="state().duration"
+            [value]="state().position" [attr.aria-valuetext]="clock(state().position)" (change)="seek($event)">
+          <span>{{ clock(state().duration) }}</span>
+        </div>
+      }
+    </div>
   </aside>
-  <div class="space"></div>
+  <div class="space" [class.video]="track.youtube"></div>
 }

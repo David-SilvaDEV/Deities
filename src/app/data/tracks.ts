@@ -5,6 +5,8 @@ export interface Track {
   cover: string;
   kind: 'track' | 'album';
   id: string;
+  /** Video de YouTube (lo que va después de "v="). Con él suena completa sin cuenta; sin él se usa Spotify. */
+  youtube?: string;
 }
 
 export const TRACKS: readonly Track[] = [
@@ -29,4 +31,4 @@ const CDN = 'https://i.scdn.co/image/ab67616d';
 export const coverSmall = (t: Track) => `${CDN}00001e02${t.cover}`;
 export const coverLarge = (t: Track) => `${CDN}0000b273${t.cover}`;
 export const spotifyUrl = (t: Track) => `https://open.spotify.com/${t.kind}/${t.id}`;
-export const spotifyEmbed = (t: Track) => `https://open.spotify.com/embed/${t.kind}/${t.id}?theme=0`;
+export const spotifyUri = (t: Track) => `spotify:${t.kind}:${t.id}`;
