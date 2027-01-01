@@ -50,6 +50,8 @@ export function spotifyEngine(host: HTMLElement, first: Track, events: EngineEve
   let destroyed = false;
   let last = 0;
   let started = false;
+  let previous = '';
+  let silence: ReturnType<typeof setTimeout> | undefined;
 
   loadApi('https://open.spotify.com/embed/iframe-api/v1', 'onSpotifyIframeApiReady', (api) => api)
     .then((api) => {
@@ -66,22 +68,34 @@ export function spotifyEngine(host: HTMLElement, first: Track, events: EngineEve
     })
     .catch(() => !destroyed && events.failed());
 
-  // Spotify no avisa cuando termina una canción: se pausa al final o vuelve a cero.
-  function update(data: { isPaused: boolean; position: number; duration: number }) {
-    if (destroyed) return;
-    const { isPaused, position, duration } = data;
+  // Spotify no avisa cuando termina una canción: la posición llega a la duración (a veces sin
+  // pasar a pausa), vuelve a cero, o simplemente dejan de llegar avisos.
+  function update(data: { playingURI?: string; isPaused: boolean; position: number; duration: number }) {
+    const { playingURI, isPaused, position, duration } = data;
+    // Avisos atrasados de la canción anterior.
+    if (destroyed || (playingURI && playingURI === previous)) return;
+    clearTimeout(silence);
     events.state({ playing: !isPaused, position: position / 1000, duration: duration / 1000 });
     if (!isPaused && position > 0 && position < duration - 2000) started = true;
-    const finished = position >= duration - 500 || (position === 0 && last >= duration - 2000);
+    const nearEnd = position >= duration - 2000;
+    const finished =
+      position >= duration - (isPaused ? 500 : 20) || (position === 0 && last >= duration - 2000);
     last = position;
-    if (started && isPaused && duration > 0 && finished) {
-      started = false;
-      events.ended();
-    }
+    if (!started || duration <= 0) return;
+    if (finished) finish();
+    else if (nearEnd && !isPaused) silence = setTimeout(finish, duration - position + 1500);
+  }
+
+  function finish() {
+    if (destroyed || !started) return;
+    started = false;
+    events.ended();
   }
 
   return {
     load(next) {
+      clearTimeout(silence);
+      previous = next === track ? '' : spotifyUri(track);
       track = next;
       last = 0;
       started = false;
@@ -93,6 +107,7 @@ export function spotifyEngine(host: HTMLElement, first: Track, events: EngineEve
     seek: (seconds) => controller?.seek(seconds),
     destroy() {
       destroyed = true;
+      clearTimeout(silence);
       controller?.destroy();
     },
   };
