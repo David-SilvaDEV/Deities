@@ -22,10 +22,8 @@ h1 { position: relative; padding: 0 var(--gutter) 2rem; }
 p + p { margin-top: clamp(3rem, 9vw, 7rem); }
 .last { color: var(--bronze); }
 
-/* El texto se ilumina al llegar a él. Sin soporte, se lee completo desde el inicio. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    p { animation: illuminate linear both; animation-timeline: view(); animation-range: entry 30% cover 42%; }
-  }
+/* La galería se aleja al bajar. */
+@supports (animation-timeline: scroll()) {
+  .top img { animation: recede linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
 }
-@keyframes illuminate { from { opacity: 0.25; } }
+@keyframes recede { to { translate: 0 14%; scale: 1.15; } }

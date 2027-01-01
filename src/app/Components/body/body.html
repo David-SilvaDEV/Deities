@@ -2,15 +2,16 @@
   <app-intro (reveal)="waiting.set(false)" (done)="intro.set(false)" />
 }
 
+<div class="stage">
 <section class="hero" [class.waiting]="waiting()" (pointermove)="light($event)" (pointerleave)="release()">
   <div #art class="art" aria-hidden="true">
     <img class="dim" src="./assets/Media/Img/estatuas.webp" alt="" width="1024" height="1536" fetchpriority="high">
     <img class="lit" src="./assets/Media/Img/estatuas.webp" alt="" width="1024" height="1536">
   </div>
   <div class="copy">
-    <h1>La identidad no se impone. Se revela.</h1>
-    <p>Nuestros sonidos. Nuestra visión.</p>
-    <div class="actions">
+    <h1 appReveal="words">La identidad no se impone. Se revela.</h1>
+    <p appReveal="rise">Nuestros sonidos. Nuestra visión.</p>
+    <div class="actions" appReveal="rise">
       <a class="btn btn-solid" routerLink="/music">Escuchar música</a>
       <a class="btn btn-line" routerLink="/" fragment="artistas">Ver artistas</a>
     </div>
@@ -18,25 +19,26 @@
 </section>
 
 <app-artis id="artistas" />
+</div>
 
 <section class="music" aria-labelledby="t-musica">
   <div class="head">
-    <h2 id="t-musica" class="title">Música</h2>
-    <a class="link" routerLink="/music">Ver toda la música</a>
+    <h2 id="t-musica" class="title" appReveal="words">Música</h2>
+    <a class="link" appReveal="rise" routerLink="/music">Ver toda la música</a>
   </div>
   <ul class="shelf" tabindex="0" aria-label="Canciones, desplázate hacia los lados">
     @for (item of tracks; track item.id) {
-      <li><app-music-card [track]="item" /></li>
+      <li><app-music-card appReveal="slide" [track]="item" /></li>
     }
   </ul>
 </section>
 
 <section class="about">
-  <img src="./assets/Media/Img/galeria.webp" alt="Galería de estatuas clásicas intervenidas con el nombre Deities" width="1024" height="1024" loading="lazy">
+  <img appReveal="curtain" src="./assets/Media/Img/galeria.webp" alt="Galería de estatuas clásicas intervenidas con el nombre Deities" width="1024" height="1024" loading="lazy">
   <div>
-    <h2>Deities es renacimiento.</h2>
-    <p>Es el momento en que el arte se convierte en espejo.</p>
-    <a class="btn btn-line" routerLink="/nosotros">Conocer Deities</a>
+    <h2 appReveal="words">Deities es renacimiento.</h2>
+    <p appReveal="rise">Es el momento en que el arte se convierte en espejo.</p>
+    <div appReveal="rise"><a class="btn btn-line" routerLink="/nosotros">Conocer Deities</a></div>
   </div>
 </section>
 

@@ -1,7 +1,7 @@
 :host { display: block; padding: var(--section) var(--gutter); }
 
 ul { display: grid; gap: 3.5rem clamp(1.25rem, 3vw, 3rem); margin-top: clamp(2.5rem, 5vw, 4.5rem); }
-.plate { overflow: hidden; aspect-ratio: 10 / 9; background: var(--ink-raised); }
+.plate { overflow: clip; aspect-ratio: 10 / 9; background: var(--ink-raised); }
 .plate img {
   width: 100%;
   height: 100%;
@@ -20,3 +20,9 @@ p { margin-top: 0.4rem; font-size: 1.125rem; color: var(--stone); }
   ul { grid-template-columns: 1fr 1fr; }
   li + li { margin-top: clamp(3rem, 9vw, 9rem); }
 }
+
+/* El retrato se mueve más lento que su marco. */
+@supports (animation-timeline: view()) {
+  .plate img { animation: depth linear both; animation-timeline: view(); }
+}
+@keyframes depth { from { translate: 0 -6%; scale: 1.14; } to { translate: 0 6%; scale: 1.14; } }

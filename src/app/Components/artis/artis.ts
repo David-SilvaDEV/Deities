@@ -1,7 +1,9 @@
 import { Component } from '@angular/core';
+import { Reveal } from '../../Directives/reveal';
 
 @Component({
   selector: 'app-artis',
+  imports: [Reveal],
   templateUrl: './artis.html',
   styleUrl: './artis.css',
 })
