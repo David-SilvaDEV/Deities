@@ -30,3 +30,8 @@ p { margin-top: 1.25rem; color: #d3ccbf; font-size: 1.125rem; }
   section > div { padding-block: 2rem; padding-left: clamp(1rem, 3vw, 3rem); }
   img { aspect-ratio: 2 / 3; max-height: 100svh; object-position: 50% 60%; mask-image: linear-gradient(90deg, #000 80%, transparent), linear-gradient(transparent, #000 8% 88%, transparent); mask-composite: intersect; }
 }
+
+@supports (animation-timeline: view()) {
+  section:not(.page) img { animation: drift linear both; animation-timeline: view(); }
+}
+@keyframes drift { from { translate: 0 6%; } to { translate: 0 -6%; } }

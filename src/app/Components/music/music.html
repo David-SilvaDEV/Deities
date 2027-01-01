@@ -1,4 +1,4 @@
-<div class="filters" role="group" aria-label="Filtrar por artista">
+<div class="filters" appReveal="rise" role="group" aria-label="Filtrar por artista">
   @for (name of filters; track name) {
     <button type="button" [attr.aria-pressed]="filter() === name" (click)="select(name)">{{ name }}</button>
   }
@@ -6,6 +6,6 @@
 
 <ul class="grid">
   @for (item of tracks(); track item.id) {
-    <li [style.view-transition-name]="'c-' + item.id"><app-music-card [track]="item" [queue]="tracks()" /></li>
+    <li [appReveal]="filtered() ? 'none' : 'rise'" [style.view-transition-name]="'c-' + item.id"><app-music-card [track]="item" [queue]="tracks()" /></li>
   }
 </ul>

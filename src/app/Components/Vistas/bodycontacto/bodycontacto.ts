@@ -1,8 +1,10 @@
 import { Component, input, signal } from '@angular/core';
+import { Reveal } from '../../../Directives/reveal';
 import { CONTACTO } from '../../../data/contacto';
 
 @Component({
   selector: 'app-bodycontacto',
+  imports: [Reveal],
   templateUrl: './bodycontacto.html',
   styleUrl: './bodycontacto.css',
 })

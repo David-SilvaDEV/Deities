@@ -1,5 +1,6 @@
 @import '@fontsource-variable/inter/opsz.css';
 @import '@fontsource-variable/newsreader/opsz.css';
+@import './reveal.css';
 
 :root {
   --ink: #050505;

@@ -1,4 +1,4 @@
-footer { position: relative; overflow: hidden; border-top: 1px solid var(--line); }
+footer { position: relative; overflow: clip; border-top: 1px solid var(--line); }
 
 .art {
   height: clamp(13rem, 50vw, 20rem);
@@ -30,3 +30,8 @@ nav a:hover { color: var(--bronze); }
   }
   .content { position: relative; padding-top: 4rem; }
 }
+
+@supports (animation-timeline: view()) {
+  .art img { animation: arrive linear both; animation-timeline: view(); animation-range: entry; }
+}
+@keyframes arrive { from { translate: 0 -18%; scale: 1.2; } }
