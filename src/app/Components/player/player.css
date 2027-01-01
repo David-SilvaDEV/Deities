@@ -5,9 +5,6 @@ aside {
   left: 50%;
   width: min(40rem, 100% - 1.5rem);
   translate: -50% 0;
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
   padding: 0.375rem;
   background: var(--ink-raised);
   border: 1px solid var(--line);
@@ -15,8 +12,32 @@ aside {
   box-shadow: 0 18px 48px rgb(0 0 0 / 0.6);
   animation: rise 0.45s var(--ease);
 }
-iframe { flex: 1; min-width: 0; height: 80px; border: 0; border-radius: 12px; }
-button { flex: none; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; color: var(--stone); transition: color 0.2s; }
+.media { height: 80px; overflow: hidden; border-radius: 12px; }
+/* YouTube exige un video visible de al menos 200 x 200. */
+.video .media { height: 200px; border-radius: 0; }
+
+.panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 0.5rem; padding: 0.375rem 0.25rem 0 0.625rem; }
+.info { display: grid; font-size: 0.875rem; line-height: 1.35; }
+.info > * { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.info strong { font-weight: 600; }
+.info span { color: var(--stone); }
+
+.controls { display: flex; }
+button { flex: none; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border-radius: 50%; color: var(--stone); transition: color 0.2s, background-color 0.2s; }
 button:hover { color: var(--ivory); }
-.space { height: 7rem; }
+.main { background: var(--ivory); color: var(--ink); }
+.main:hover { background: var(--bronze); color: var(--ink); }
+
+.progress { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.625rem; font-size: 0.75rem; font-variant-numeric: tabular-nums; color: var(--stone); }
+.progress input { flex: 1; min-width: 0; height: 2rem; accent-color: var(--bronze); }
+
+.space { height: 11rem; }
+.space.video { height: 21rem; }
+
+@media (min-width: 40rem) {
+  aside.video { display: flex; align-items: center; }
+  .video .media { flex: none; width: 300px; }
+  .video .panel { flex: 1; min-width: 0; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; padding: 0.5rem 0.75rem; }
+  .space.video { height: 15rem; }
+}
 @keyframes rise { from { transform: translateY(130%); } }

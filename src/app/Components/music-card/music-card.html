@@ -1,5 +1,5 @@
 <button type="button" class="cover" [class.selected]="selected()" [attr.aria-pressed]="selected()"
-  [attr.aria-label]="'Escuchar ' + track().name + ', de ' + track().artist" (click)="player.play(track())">
+  [attr.aria-label]="'Escuchar ' + track().name + ', de ' + track().artist" (click)="player.play(track(), queue())">
   <img [src]="small()" [srcset]="small() + ' 300w, ' + large() + ' 640w'"
     sizes="(min-width: 64rem) 20rem, 45vw" alt="" width="300" height="300" loading="lazy">
   <span class="play">

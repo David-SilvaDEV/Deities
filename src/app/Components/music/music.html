@@ -6,6 +6,6 @@
 
 <ul class="grid">
   @for (item of tracks(); track item.id) {
-    <li [style.view-transition-name]="'c-' + item.id"><app-music-card [track]="item" /></li>
+    <li [style.view-transition-name]="'c-' + item.id"><app-music-card [track]="item" [queue]="tracks()" /></li>
   }
 </ul>
