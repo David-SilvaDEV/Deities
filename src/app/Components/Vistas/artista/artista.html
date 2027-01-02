@@ -24,33 +24,24 @@
 </section>
 
 @if (canciones.length) {
-  <section class="obra">
-    <!-- Las fotos se quedan quietas detrás y cambian al bajar: a cada una le toca un tramo. -->
-    <div class="fondo" aria-hidden="true">
-      <div>
-        @for (foto of fondo; track foto.archivo) {
-          <img [class.activa]="$index === activa()" [style.object-position-x]="foto.foco" [src]="fotoUrl(foto)" alt="" [width]="foto.ancho" [height]="foto.alto">
-        }
-      </div>
-      @for (foto of fondo; track foto.archivo) { <span #tramo></span> }
-    </div>
+  <section>
     <h2 class="title" appReveal="words">Música</h2>
-    <ul>
+    <ul class="canciones">
       @for (cancion of canciones; track cancion.id) {
         <li appReveal="rise"><app-music-card [track]="cancion" [queue]="canciones" /></li>
       }
     </ul>
   </section>
-} @else if (artista.fotos.length) {
-  <section>
-    <ul class="fotos" tabindex="0" [attr.aria-label]="'Fotos de ' + artista.nombre">
-      @for (foto of artista.fotos; track foto.archivo) {
-        <li [style.--r]="foto.ancho / foto.alto">
-          <img appReveal="curtain" [src]="fotoUrl(foto)" [alt]="foto.alt" [width]="foto.ancho" [height]="foto.alto" loading="lazy">
-        </li>
-      }
-    </ul>
-  </section>
+}
+
+@if (artista.fotos.length || pendientes) {
+  <ul class="collage" [attr.aria-label]="'Fotos de ' + artista.nombre">
+    @for (foto of artista.fotos; track foto.archivo) {
+      <li><img appReveal="curtain" [style.object-position-x]="foto.foco" [src]="fotoUrl(foto)" [alt]="foto.alt" [width]="foto.ancho" [height]="foto.alto" loading="lazy"></li>
+    } @empty {
+      @for (n of [1, 2, 3, 4]; track n) { <li class="hueco">Foto {{ n }} (pendiente)</li> }
+    }
+  </ul>
 }
 
 @if (artista.historia.length || pendientes) {
