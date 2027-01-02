@@ -99,6 +99,9 @@ describe('Deities', () => {
     await tema.cambiar(() => harness.detectChanges());
     expect(document.documentElement.dataset['modo']).toBe('claro');
     expect(foto()).toContain('galeria-claro.webp');
+    // «modo» es del gestor, que comparte dominio con la web.
+    expect(localStorage.getItem('deities-web-modo')).toBe('claro');
+    expect(localStorage.getItem('modo')).toBeNull();
     await tema.cambiar(() => harness.detectChanges());
     expect(document.documentElement.dataset['modo']).toBe('oscuro');
     expect(foto()).toContain('galeria.webp');
