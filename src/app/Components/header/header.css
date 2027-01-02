@@ -7,19 +7,24 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgb(5 5 5 / 0.78);
+  background: var(--bar-bg);
   backdrop-filter: blur(18px);
   view-transition-name: barra;
 }
 
 .brand { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; }
 .brand img { filter: brightness(1.6); }
-.brand span { font-family: var(--serif); font-weight: 600; font-size: 1.25rem; letter-spacing: 0.06em; }
+.brand span { font-size: 1.75rem; letter-spacing: 0.04em; }
 
 .wide { display: none; gap: 2.25rem; font-size: 0.9375rem; }
-.wide a { padding-block: 0.75rem; color: #d3ccbf; transition: color 0.2s; }
+.wide a { padding-block: 0.75rem; color: var(--soft); transition: color 0.2s; }
 .wide a:hover { color: var(--ivory); }
 .wide a.on { color: var(--bronze); }
+
+.side { display: flex; align-items: center; gap: clamp(0.25rem, 2vw, 1.5rem); }
+.mode { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border-radius: 50%; transition: color 0.2s; }
+.mode:hover { color: var(--bronze); }
+:host-context([data-modo='claro']) .brand img { filter: none; }
 
 .toggle { position: relative; width: 2.75rem; height: 2.75rem; margin-right: -0.625rem; }
 .toggle span {
@@ -52,10 +57,7 @@
 .sheet.open { clip-path: inset(0); visibility: visible; transition: clip-path 0.4s var(--ease); }
 .sheet a {
   padding-block: 0.8rem;
-  font-size: clamp(1.75rem, 9vw, 2.75rem);
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1.15;
+  font-size: clamp(2.75rem, 14vw, 4rem);
 }
 
 @media (min-width: 48rem) {

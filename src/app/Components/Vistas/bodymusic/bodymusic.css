@@ -1,2 +1,4 @@
 :host { display: block; padding: calc(var(--bar) + clamp(2.5rem, 7vw, 6rem)) var(--gutter) var(--section); }
-h1 { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+.name { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+/* En el celular, cada frase en su línea. */
+span { display: inline-block; }

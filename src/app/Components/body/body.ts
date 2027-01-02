@@ -1,4 +1,4 @@
-import { Component, ElementRef, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { Reveal } from '../../Directives/reveal';
 import { RouterLink } from '@angular/router';
 import { Intro } from '../intro/intro';
@@ -14,11 +14,14 @@ let introPending = true;
 function takeIntro(): boolean {
   const show =
     introPending &&
+    // El video de apertura es negro: en modo claro se entra directo.
+    document.documentElement.dataset['modo'] !== 'claro' &&
     !location.hash &&
     (window.matchMedia?.('(prefers-reduced-motion: no-preference)').matches ?? false);
   introPending = false;
   return show;
 }
+import { TemaService } from '../../Services/tema';
 
 @Component({
   selector: 'app-body',
@@ -27,6 +30,7 @@ function takeIntro(): boolean {
   styleUrl: './body.css',
 })
 export class Body {
+  readonly tema = inject(TemaService);
   readonly intro = signal(takeIntro());
   readonly waiting = signal(this.intro());
   readonly tracks = TRACKS.slice(0, 8);

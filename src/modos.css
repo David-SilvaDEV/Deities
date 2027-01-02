@@ -1,0 +1,48 @@
+/* Ambiente de cada modo. Los colores base están en styles.css y las imágenes, en Services/tema.ts.
+   Oscuro: humo y luz roja. Claro: blanco y dorado, con nubes apenas visibles. */
+.hero .sky, .hero .veil { position: absolute; inset: 0; pointer-events: none; }
+
+/* Oscuro */
+html:not([data-modo='claro']) .hero .sky {
+  background:
+    radial-gradient(60% 45% at 72% 62%, rgb(150 22 14 / 0.42), transparent 70%),
+    url('./assets/Media/Img/modos/humo.webp') 50% 40% / cover;
+  mask-image: linear-gradient(#000 55%, transparent 92%);
+}
+html:not([data-modo='claro']) .hero .art { mix-blend-mode: screen; }
+html:not([data-modo='claro']) .hero .lit { filter: brightness(1.5) contrast(1.18) saturate(0.7); }
+html:not([data-modo='claro']) :is(.about, .top) img { filter: contrast(1.14) brightness(0.9) saturate(0.75); }
+html:not([data-modo='claro']) .plate img[src] { filter: grayscale(1) contrast(1.18) brightness(0.92); }
+@media (hover: hover) { html:not([data-modo='claro']) li:hover .plate img[src] { filter: none; } }
+
+/* Claro */
+html[data-modo='claro'] .hero .sky {
+  background:
+    url('./assets/Media/Img/modos/nubes.webp') 50% 100% / cover,
+    radial-gradient(70% 60% at 66% 22%, rgb(222 184 112 / 0.36), transparent 72%),
+    linear-gradient(#f7f5f1, #faf9f6 60%, var(--ink));
+  mask-image: linear-gradient(#000 62%, transparent);
+}
+html[data-modo='claro'] .hero .dim { opacity: 1; filter: brightness(0.96); }
+html[data-modo='claro'] .hero .lit { filter: brightness(1.14) sepia(0.12); }
+html[data-modo='claro'] .hero .veil {
+  inset: auto 0 0;
+  height: 46%;
+  background: linear-gradient(transparent, var(--ink) 88%);
+}
+html[data-modo='claro'] .plate img[src] { filter: brightness(1.07) saturate(0.95); }
+
+/* La imagen ya viene recortada; no hace falta fundirla con el fondo. */
+html[data-modo='claro'] app-footer .art { mask-image: none; }
+
+html[data-modo='claro'] app-bodycontacto { display: block; background: radial-gradient(60% 50% at 25% 50%, rgb(222 184 112 / 0.3), transparent 75%), linear-gradient(var(--ink), #f7f5f0 45%, #faf9f6); }
+html[data-modo='claro'] app-bodycontacto section {
+  background: url('./assets/Media/Img/modos/nubes.webp') 50% 100% / cover;
+  mask-image: linear-gradient(transparent, #000 22%);
+}
+html[data-modo='claro'] app-bodycontacto section.page { mask-image: none; }
+html[data-modo='claro'] app-bodycontacto img { filter: none; }
+
+@media (orientation: landscape) {
+  html[data-modo='claro'] .hero .veil { height: 30%; }
+}

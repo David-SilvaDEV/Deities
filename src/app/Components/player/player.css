@@ -9,7 +9,7 @@ aside {
   background: var(--ink-raised);
   border: 1px solid var(--line);
   border-radius: 18px;
-  box-shadow: 0 18px 48px rgb(0 0 0 / 0.6);
+  box-shadow: 0 18px 48px var(--shadow);
   animation: rise 0.45s var(--ease);
 }
 .media { height: 80px; overflow: hidden; border-radius: 12px; }

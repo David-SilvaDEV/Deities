@@ -4,6 +4,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { App } from './app';
 import { routes } from './app.routes';
 import { MusicComponent } from './Components/music/music';
+import { TemaService } from './Services/tema';
 import { PlayerService } from './Services/player';
 import { LANZAMIENTO } from './data/lanzamiento';
 import { TRACKS } from './data/tracks';
@@ -20,7 +21,7 @@ describe('Deities', () => {
   });
 
   for (const [ruta, titulo] of [
-    ['/', 'La identidad no se impone. Se revela.'],
+    ['/', 'Música hecha a nuestra imagen y semejanza.'],
     ['/music', 'Música'],
     ['/nosotros', 'Nosotros'],
     ['/contacto', 'Contacto'],
@@ -76,5 +77,18 @@ describe('Deities', () => {
     expect(player.current()).toBe(queue[0]);
     player.next();
     expect(player.current()).toBe(queue[1]);
+  });
+
+  it('el botón cambia entre modo oscuro y claro, con sus imágenes', async () => {
+    const harness = await RouterTestingHarness.create('/');
+    const tema = TestBed.inject(TemaService);
+    const foto = () => harness.fixture.nativeElement.querySelector('.about img').getAttribute('src');
+    expect(foto()).toContain('galeria.webp');
+    await tema.cambiar(() => harness.detectChanges());
+    expect(document.documentElement.dataset['modo']).toBe('claro');
+    expect(foto()).toContain('galeria-claro.webp');
+    await tema.cambiar(() => harness.detectChanges());
+    expect(document.documentElement.dataset['modo']).toBe('oscuro');
+    expect(foto()).toContain('galeria.webp');
   });
 });
