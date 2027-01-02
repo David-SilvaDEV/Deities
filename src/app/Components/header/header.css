@@ -14,7 +14,7 @@
 
 .brand { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; }
 .brand img { filter: brightness(1.6); }
-.brand span { font-family: var(--serif); font-weight: 600; font-size: 1.25rem; letter-spacing: 0.06em; }
+.brand span { font-weight: 650; font-size: 1.25rem; letter-spacing: 0.02em; }
 
 .wide { display: none; gap: 2.25rem; font-size: 0.9375rem; }
 .wide a { padding-block: 0.75rem; color: #d3ccbf; transition: color 0.2s; }

@@ -14,10 +14,10 @@ h1 { position: relative; padding: 0 var(--gutter) 2rem; }
   max-width: 60rem;
   margin-inline: auto;
   padding: clamp(3rem, 8vw, 7rem) var(--gutter) var(--section);
-  font-family: var(--serif);
-  font-size: clamp(1.625rem, 3.9vw, 3rem);
+  font-size: clamp(1.5rem, 3.5vw, 2.75rem);
+  font-weight: 500;
   line-height: 1.24;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 p + p { margin-top: clamp(3rem, 9vw, 7rem); }
 .last { color: var(--bronze); }

@@ -8,11 +8,10 @@ footer { position: relative; overflow: clip; border-top: 1px solid var(--line); 
 
 .content { padding: 0 var(--gutter) calc(2.5rem + env(safe-area-inset-bottom)); }
 .mark {
-  font-family: var(--serif);
-  font-weight: 600;
+  font-weight: 650;
   font-size: clamp(3rem, 15vw, 8rem);
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.055em;
 }
 nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-top: 1.25rem; }
 nav a { padding-block: 0.65rem; color: #d3ccbf; transition: color 0.2s; }
