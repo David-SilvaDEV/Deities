@@ -8,7 +8,9 @@
   object-position: 50% 52%;
   mask-image: linear-gradient(#000 45%, transparent 96%);
 }
-h1 { position: relative; padding: 0 var(--gutter) 2rem; }
+/* Queda por encima del 7% inferior de la pantalla, donde las entradas aún no arrancan. */
+.name { position: relative; padding: 0 var(--gutter) max(2rem, 9svh); }
+.name p { color: #d3ccbf; }
 
 .manifesto {
   max-width: 60rem;
