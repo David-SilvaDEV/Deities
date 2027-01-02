@@ -2,7 +2,6 @@
   <app-intro (reveal)="waiting.set(false)" (done)="intro.set(false)" />
 }
 
-<div class="stage">
 <section class="hero" [class.waiting]="waiting()" (pointermove)="light($event)" (pointerleave)="release()">
   <div #art class="art" aria-hidden="true">
     <img class="dim" src="./assets/Media/Img/estatuas.webp" alt="" width="1024" height="1536" fetchpriority="high">
@@ -20,7 +19,6 @@
 
 <app-lanzamiento />
 <app-artis id="artistas" />
-</div>
 
 <section class="music" aria-labelledby="t-musica">
   <div class="head">

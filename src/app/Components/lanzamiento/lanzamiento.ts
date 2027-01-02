@@ -40,7 +40,7 @@ export class Lanzamiento {
       if (typeof IntersectionObserver === 'undefined') return;
       this.wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches;
       this.observer = new IntersectionObserver((entries) => this.watch(entries.at(-1)!), {
-        threshold: [0, 0.5],
+        threshold: [0, 0.15, 0.5],
       });
       this.observer.observe(this.frame().nativeElement);
     });
@@ -70,7 +70,8 @@ export class Lanzamiento {
 
   private watch({ isIntersecting, intersectionRatio }: IntersectionObserverEntry) {
     if (isIntersecting && !this.requested) this.create();
-    const visible = intersectionRatio >= 0.5;
+    // Arranca con medio video a la vista y se detiene cuando casi ya no se ve.
+    const visible = intersectionRatio >= (this.visible ? 0.15 : 0.5);
     if (visible === this.visible) return;
     this.visible = visible;
     if (!this.ready()) return;

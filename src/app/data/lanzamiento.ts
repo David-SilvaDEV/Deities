@@ -4,8 +4,6 @@
  */
 export const LANZAMIENTO = {
   seccion: 'Revelaciones',
-  nombre: 'Me Sobran Ganas',
-  artista: 'Dael Santos & Deivy Wills',
   /** Lo que va después de "v=" en el enlace de YouTube. */
   youtube: '2q-wRRILrJg',
 };

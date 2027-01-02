@@ -47,7 +47,7 @@ describe('Deities', () => {
     const harness = await RouterTestingHarness.create('/');
     const el: HTMLElement = harness.fixture.nativeElement;
     const seccion = el.querySelector('app-lanzamiento')!;
-    expect(seccion.textContent).toContain(LANZAMIENTO.nombre);
+    expect(seccion.textContent).toContain(LANZAMIENTO.seccion);
     expect(seccion.nextElementSibling?.id).toBe('artistas');
   });
 
