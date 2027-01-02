@@ -1,6 +1,7 @@
 @import '@fontsource-variable/inter/opsz.css';
 @import '@fontsource/league-gothic/latin-400.css';
 @import './reveal.css';
+@import './modos.css';
 
 :root {
   --ink: #050505;
@@ -10,6 +11,12 @@
   --stone: #a9a195;
   --bronze: #c39a63;
   --bronze-deep: #8a6233;
+  --soft: #d3ccbf;
+  --edge: #6d655a;
+  --edge-dim: #4a443c;
+  --bar-bg: rgb(5 5 5 / 0.78);
+  --shadow: rgb(0 0 0 / 0.6);
+  --accent: #e0483a;
 
   --sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   /* Letra de póster, para la marca, el menú del celular y las frases. */
@@ -21,6 +28,35 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
   color-scheme: dark;
+}
+
+/* Modo claro: los mismos nombres, a plena luz. --ink es siempre el fondo e --ivory el texto. */
+[data-modo='claro'] {
+  --ink: #f6f9fc;
+  --ink-raised: #ffffff;
+  --line: #cbd8e4;
+  --ivory: #14212d;
+  --stone: #4d6072;
+  --bronze: #855a1f;
+  --bronze-deep: #b98d4f;
+  --soft: #2f4253;
+  --edge: #5d7387;
+  --edge-dim: #a9bccd;
+  --bar-bg: rgb(246 249 252 / 0.72);
+  --shadow: rgb(40 70 100 / 0.28);
+  --accent: #855a1f;
+  color-scheme: light;
+}
+
+/* Grano de pared y película sobre todo el modo oscuro. */
+html:not([data-modo='claro']) body::after {
+  content: '';
+  position: fixed;
+  z-index: 45;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.6 0 0 0 -.45'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
 /* Registradas para que el navegador pueda animar la luz de la portada. */
@@ -82,7 +118,7 @@ p { text-wrap: pretty; }
 }
 .btn:active { transform: scale(0.97); }
 .btn-solid { background: var(--ivory); color: var(--ink); }
-.btn-line { border: 1px solid #6d655a; }
+.btn-line { border: 1px solid var(--edge); }
 @media (hover: hover) {
   .btn-solid:hover { background: var(--bronze); }
   .btn-line:hover { border-color: var(--ivory); }

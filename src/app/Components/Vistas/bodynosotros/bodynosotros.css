@@ -10,7 +10,7 @@
 }
 /* Queda por encima del 7% inferior de la pantalla, donde las entradas aún no arrancan. */
 .name { position: relative; padding: 0 var(--gutter) max(2rem, 9svh); }
-.name p { color: #d3ccbf; }
+.name p { color: var(--soft); }
 
 .manifesto {
   max-width: 60rem;

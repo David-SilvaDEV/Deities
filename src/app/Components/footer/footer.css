@@ -12,7 +12,7 @@ footer { position: relative; overflow: clip; border-top: 1px solid var(--line); 
   line-height: 0.9;
 }
 nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-top: 1.25rem; }
-nav a { padding-block: 0.65rem; color: #d3ccbf; transition: color 0.2s; }
+nav a { padding-block: 0.65rem; color: var(--soft); transition: color 0.2s; }
 nav a:hover { color: var(--bronze); }
 .legal { margin-top: 1.5rem; font-size: 0.875rem; color: var(--stone); }
 

@@ -1,5 +1,5 @@
 <section [class.page]="heading() === 1">
-  <img appReveal="curtain" src="./assets/Media/Img/contacto.webp" alt="Dos esculturas con los ojos vendados y la palabra Deities entre ellas" width="900" height="1350" loading="lazy">
+  <img appReveal="curtain" [src]="tema.img().contacto" alt="Dos esculturas con los ojos vendados y la palabra Deities entre ellas" width="900" height="1350" loading="lazy">
   <div>
     @if (heading() === 1) {
       <h1 class="title" appReveal="words">Contacto</h1>

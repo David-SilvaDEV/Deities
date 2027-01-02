@@ -3,10 +3,12 @@
 }
 
 <section class="hero" [class.waiting]="waiting()" (pointermove)="light($event)" (pointerleave)="release()">
+  <div class="sky" aria-hidden="true"></div>
   <div #art class="art" aria-hidden="true">
-    <img class="dim" src="./assets/Media/Img/estatuas.webp" alt="" width="1024" height="1536" fetchpriority="high">
-    <img class="lit" src="./assets/Media/Img/estatuas.webp" alt="" width="1024" height="1536">
+    <img class="dim" [src]="tema.img().estatuas" alt="" width="1024" height="1536" fetchpriority="high">
+    <img class="lit" [src]="tema.img().estatuas" alt="" width="1024" height="1536">
   </div>
+  <div class="veil" aria-hidden="true"></div>
   <div class="copy">
     <h1 appReveal="words">Música hecha a nuestra imagen.</h1>
     <p appReveal="rise">Disquera independiente y estudio.</p>
@@ -36,7 +38,7 @@
 </section>
 
 <section class="about">
-  <img appReveal="curtain" src="./assets/Media/Img/galeria.webp" alt="Galería de estatuas clásicas intervenidas con el nombre Deities" width="1024" height="1024" loading="lazy">
+  <img appReveal="curtain" [src]="tema.img().galeria" alt="Galería de estatuas clásicas intervenidas con el nombre Deities" width="1024" height="1024" loading="lazy">
   <div>
     <h2 class="display" appReveal="words">La música es el lenguaje de los dioses.</h2>
     <p appReveal="rise">El arte y la creación son el ADN de Dios.</p>

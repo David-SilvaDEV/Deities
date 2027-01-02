@@ -10,7 +10,7 @@
   flex: none;
   min-height: 2.75rem;
   padding-inline: 1.15rem;
-  border: 1px solid #4a443c;
+  border: 1px solid var(--edge-dim);
   border-radius: 999px;
   font-size: 0.9375rem;
   transition: background-color 0.2s, color 0.2s, border-color 0.2s;

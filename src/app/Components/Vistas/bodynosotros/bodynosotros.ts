@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Reveal } from '../../../Directives/reveal';
+import { TemaService } from '../../../Services/tema';
 
 @Component({
   standalone: true,
@@ -9,5 +10,6 @@ import { Reveal } from '../../../Directives/reveal';
   styleUrl: './bodynosotros.css',
 })
 export class Bodynosotros {
+  readonly tema = inject(TemaService);
 
 }
