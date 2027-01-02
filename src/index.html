@@ -7,10 +7,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Deities, disquera independiente y estudio. Música hecha a nuestra imagen y semejanza.">
   <meta name="theme-color" content="#050505">
+  <meta name="color-scheme" content="dark">
   <meta property="og:title" content="Deities">
   <meta property="og:description" content="Música hecha a nuestra imagen y semejanza.">
   <meta property="og:type" content="website">
-  <script>try { if (localStorage.getItem('modo') === 'claro') document.documentElement.dataset.modo = 'claro'; } catch {}</script>
+  <script>try { if (localStorage.getItem('modo') === 'claro') {
+    document.documentElement.dataset.modo = 'claro';
+    document.querySelector('meta[name="color-scheme"]').content = 'only light';
+    document.querySelector('meta[name="theme-color"]').content = '#fdfcfa';
+  } } catch {}</script>
   <link rel="icon" type="image/webp" href="assets/Media/Img/Logos/logo-ds.webp">
 </head>
 <body>

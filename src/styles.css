@@ -45,7 +45,8 @@
   --bar-bg: rgb(253 252 250 / 0.72);
   --shadow: rgb(90 70 35 / 0.28);
   --accent: #86601f;
-  color-scheme: light;
+  /* «only» pide a los navegadores que fuerzan el modo oscuro que no toquen estos colores. */
+  color-scheme: only light;
 }
 
 /* Grano de pared y película sobre todo el modo oscuro. */

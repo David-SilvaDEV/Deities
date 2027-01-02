@@ -42,6 +42,7 @@ export class TemaService {
       this.modo.set(modo);
       this.document.documentElement.dataset['modo'] = modo;
       this.document.querySelector('meta[name="theme-color"]')?.setAttribute('content', FONDO[modo]);
+      this.document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', modo === 'claro' ? 'only light' : 'dark');
       try {
         localStorage.setItem('modo', modo);
       } catch {
