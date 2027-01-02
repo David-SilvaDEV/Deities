@@ -1,64 +1,24 @@
-:host {
-  /* El video entra completo en la pantalla, también con el celular acostado. */
-  --w: min(100%, max(20rem, (100svh - var(--bar) - 10rem) * 16 / 9));
-  display: block;
-  position: relative;
+:host { display: block; padding-block: var(--section); }
+/* El botón de sonido va arriba para que se vea junto con el video. */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-inline: var(--gutter);
 }
-.inner { padding: var(--section) var(--gutter) 0; background: var(--ink); }
+.title { font-size: clamp(1.375rem, 2.2vw, 2rem); }
 
-/* Entrada: la sección no sube. Se queda quieta y una luz se abre desde las estatuas hasta descubrirla. */
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) and (min-height: 34rem) {
-    :host {
-      /* Título, video y botones caben juntos mientras la sección está quieta. */
-      --w: min(100%, max(20rem, (100svh - var(--bar) - 18.5rem) * 16 / 9));
-      --x: 50%;
-      --y: 30svh;
-      margin-top: -100svh;
-      pointer-events: none;
-      animation: iris linear both;
-      animation-timeline: scroll(root);
-      animation-range: 10svh 100svh;
-    }
-    /* Recorrido de scroll durante el que la sección se queda quieta. */
-    :host::after { content: ''; display: block; height: 120svh; }
-    .inner {
-      position: sticky;
-      top: 0;
-      min-height: 100svh;
-      padding-top: calc(var(--bar) + 2rem);
-      clip-path: circle(var(--iris) at var(--x) var(--y));
-      pointer-events: auto;
-    }
-    /* Borde encendido de la luz. */
-    .inner::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at var(--x) var(--y), transparent calc(var(--iris) - 7rem), rgb(195 154 99 / 0.35) calc(var(--iris) - 1rem), #f6dfb8 var(--iris));
-      pointer-events: none;
-    }
-    @media (orientation: landscape) { :host { --x: 76%; --y: 38svh; } }
-  }
-}
-
-.frame { width: var(--w); margin: clamp(1.5rem, 4vw, 3.5rem) auto 0; }
+/* Casi todo el ancho de la página. */
+.frame { margin: clamp(1rem, 2vw, 1.75rem) clamp(0.75rem, 1.5vw, 2rem) 0; }
 .screen { position: relative; aspect-ratio: 16 / 9; overflow: clip; background: var(--ink-raised); }
 .screen a, .screen img { display: block; width: 100%; height: 100%; }
 .screen img { object-fit: cover; }
 .host { position: absolute; inset: 0; }
 .host:empty { display: none; }
 
-.info {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem 2rem;
-  width: var(--w);
-  margin: 1.5rem auto 0;
-}
+.info { margin-top: 1.5rem; }
 h3 { font-size: clamp(1.5rem, 3vw, 2.5rem); }
 p { margin-top: 0.4rem; font-size: 1.125rem; color: var(--stone); }
-.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 button:disabled { opacity: 0.5; cursor: default; }
