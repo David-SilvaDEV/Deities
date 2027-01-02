@@ -9,7 +9,7 @@
         <img [src]="'./assets/Media/Img/perfiles/' + artista.foto" [alt]="'Retrato de ' + artista.nombre"
           [width]="artista.ancho" [height]="artista.alto" loading="lazy">
       </div>
-      <h3 class="display" appReveal="rise">{{ artista.nombre }}</h3>
+      <h3 appReveal="rise">{{ artista.nombre }}</h3>
       <p appReveal="rise">{{ artista.oficio }}</p>
     </li>
   }
