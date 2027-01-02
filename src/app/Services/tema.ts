@@ -9,6 +9,8 @@ const IMAGENES = {
   contacto: { oscuro: 'contacto.webp', claro: 'modos/contacto-claro.webp' },
   pie: { oscuro: 'footer/david.webp', claro: 'modos/david-claro.webp' },
 };
+/** Nombre propio (también en index.html): el gestor vive en el mismo dominio y ya guarda el suyo en «modo». */
+const CLAVE = 'deities-web-modo';
 const FONDO: Record<Modo, string> = { oscuro: '#050505', claro: '#fdfcfa' };
 
 /** Oscuro: deidades urbanas. Claro: deidades del cielo. Los colores de cada uno están en styles.css. */
@@ -44,7 +46,7 @@ export class TemaService {
       this.document.querySelector('meta[name="theme-color"]')?.setAttribute('content', FONDO[modo]);
       this.document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', modo === 'claro' ? 'only light' : 'dark');
       try {
-        localStorage.setItem('modo', modo);
+        localStorage.setItem(CLAVE, modo);
       } catch {
         // Sin almacenamiento, el modo dura hasta cerrar la página.
       }
