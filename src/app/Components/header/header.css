@@ -14,7 +14,7 @@
 
 .brand { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; }
 .brand img { filter: brightness(1.6); }
-.brand span { font-weight: 650; font-size: 1.25rem; letter-spacing: 0.02em; }
+.brand span { font-size: 1.25rem; letter-spacing: 0.12em; }
 
 .wide { display: none; gap: 2.25rem; font-size: 0.9375rem; }
 .wide a { padding-block: 0.75rem; color: #d3ccbf; transition: color 0.2s; }
@@ -52,10 +52,7 @@
 .sheet.open { clip-path: inset(0); visibility: visible; transition: clip-path 0.4s var(--ease); }
 .sheet a {
   padding-block: 0.8rem;
-  font-size: clamp(1.75rem, 9vw, 2.75rem);
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1.15;
+  font-size: clamp(1.625rem, 8vw, 2.5rem);
 }
 
 @media (min-width: 48rem) {

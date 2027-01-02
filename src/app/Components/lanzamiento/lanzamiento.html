@@ -1,5 +1,5 @@
 <div class="row">
-  <h2 class="title" appReveal="focus">{{ video.seccion }}</h2>
+  <h2 class="display title" appReveal="focus">{{ video.seccion }}</h2>
   <div appReveal="focus">
     @if (!failed()) {
       <button type="button" class="btn btn-solid" [disabled]="!ready()" (click)="toggleSound()">

@@ -1,7 +1,7 @@
 <header class="bar">
   <a class="brand" routerLink="/" aria-label="Deities, inicio" (click)="close()">
     <img src="./assets/Media/Img/Logos/logo-ds.webp" alt="" width="36" height="35">
-    <span>DEITIES</span>
+    <span class="display">DEITIES</span>
   </a>
 
   <nav class="wide" aria-label="Principal">
@@ -19,8 +19,8 @@
 </header>
 
 <nav id="menu" class="sheet" aria-label="Menú" [class.open]="open()" [inert]="!open()">
-  <a routerLink="/" fragment="artistas" (click)="close()">Artistas</a>
-  <a routerLink="/music" (click)="close()">Música</a>
-  <a routerLink="/nosotros" (click)="close()">Nosotros</a>
-  <a routerLink="/contacto" (click)="close()">Contacto</a>
+  <a class="display" routerLink="/" fragment="artistas" (click)="close()">Artistas</a>
+  <a class="display" routerLink="/music" (click)="close()">Música</a>
+  <a class="display" routerLink="/nosotros" (click)="close()">Nosotros</a>
+  <a class="display" routerLink="/contacto" (click)="close()">Contacto</a>
 </nav>
