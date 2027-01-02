@@ -12,6 +12,8 @@ img {
 }
 section > div { padding: 1.5rem var(--gutter) 0; }
 p { margin-top: 1.25rem; color: #d3ccbf; font-size: 1.125rem; }
+.lead { color: var(--ivory); font-size: clamp(1.375rem, 2.2vw, 1.875rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; }
+.lead + p { margin-top: 0.5rem; }
 .mail {
   display: inline-block;
   margin-top: 1.5rem;
