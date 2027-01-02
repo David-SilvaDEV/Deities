@@ -43,6 +43,9 @@ function loadApi(src: string, callback: string, pick: (arg: any) => any): Promis
   return api;
 }
 
+export const youtubeApi = () =>
+  loadApi('https://www.youtube.com/iframe_api', 'onYouTubeIframeAPIReady', () => (window as any).YT);
+
 /** Spotify: canción completa con sesión iniciada en el navegador; sin ella, un fragmento. */
 export function spotifyEngine(host: HTMLElement, first: Track, events: EngineEvents): Engine {
   let track = first;
@@ -124,7 +127,7 @@ export function youtubeEngine(host: HTMLElement, first: Track, events: EngineEve
   const report = (playing: boolean) =>
     events.state({ playing, position: player.getCurrentTime(), duration: player.getDuration() });
 
-  loadApi('https://www.youtube.com/iframe_api', 'onYouTubeIframeAPIReady', () => (window as any).YT)
+  youtubeApi()
     .then((YT) => {
       if (destroyed) return;
       const requested = track;

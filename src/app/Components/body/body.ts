@@ -2,6 +2,7 @@ import { Component, ElementRef, signal, viewChild } from '@angular/core';
 import { Reveal } from '../../Directives/reveal';
 import { RouterLink } from '@angular/router';
 import { Intro } from '../intro/intro';
+import { Lanzamiento } from '../lanzamiento/lanzamiento';
 import { Artis } from '../artis/artis';
 import { MusicCard } from '../music-card/music-card';
 import { Bodycontacto } from '../Vistas/bodycontacto/bodycontacto';
@@ -21,7 +22,7 @@ function takeIntro(): boolean {
 
 @Component({
   selector: 'app-body',
-  imports: [Reveal, RouterLink, Intro, Artis, MusicCard, Bodycontacto],
+  imports: [Reveal, RouterLink, Intro, Lanzamiento, Artis, MusicCard, Bodycontacto],
   templateUrl: './body.html',
   styleUrl: './body.css',
 })

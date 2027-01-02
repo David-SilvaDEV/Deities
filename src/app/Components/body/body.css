@@ -79,8 +79,8 @@ h1 { max-width: 11ch; font-size: clamp(2.5rem, min(11.5vw, 12svh), 6rem); letter
   .about > div { padding-block: 3rem; padding-left: clamp(1.5rem, 4vw, 4rem); }
 }
 
-/* Al bajar, la luz termina de revelar las estatuas y Artistas sube por encima. */
-app-artis { position: relative; background: var(--ink); }
+/* Al bajar, la luz termina de revelar las estatuas y lo que sigue sube por encima. */
+app-lanzamiento, app-artis { position: relative; background: var(--ink); }
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
     .hero:not(.waiting) .art {
@@ -90,7 +90,7 @@ app-artis { position: relative; background: var(--ink); }
     }
     .hero:not(.waiting) .art.held { animation-name: open, none, flood; }
     .copy { animation: leave linear forwards; animation-timeline: scroll(root); animation-range: 0 60svh; }
-    app-artis::before {
+    app-lanzamiento::before {
       content: '';
       position: absolute;
       inset: auto 0 100%;

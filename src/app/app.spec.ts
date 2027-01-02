@@ -5,6 +5,7 @@ import { App } from './app';
 import { routes } from './app.routes';
 import { MusicComponent } from './Components/music/music';
 import { PlayerService } from './Services/player';
+import { LANZAMIENTO } from './data/lanzamiento';
 import { TRACKS } from './data/tracks';
 
 describe('Deities', () => {
@@ -40,6 +41,14 @@ describe('Deities', () => {
       expect(music.tracks().length).toBeGreaterThan(0);
       expect(music.tracks().every((t) => t.artist.includes(name))).toBe(true);
     }
+  });
+
+  it('el inicio muestra el video del lanzamiento antes de Artistas', async () => {
+    const harness = await RouterTestingHarness.create('/');
+    const el: HTMLElement = harness.fixture.nativeElement;
+    const seccion = el.querySelector('app-lanzamiento')!;
+    expect(seccion.textContent).toContain(LANZAMIENTO.nombre);
+    expect(seccion.nextElementSibling?.id).toBe('artistas');
   });
 
   it('elegir una canción abre el reproductor y cerrarlo lo quita', async () => {
