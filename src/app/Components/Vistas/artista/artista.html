@@ -1,0 +1,66 @@
+<section class="top">
+  <img [style.object-position-x]="artista.retrato.foco" [src]="fotoUrl(artista.retrato)" [alt]="artista.retrato.alt"
+    [width]="artista.retrato.ancho" [height]="artista.retrato.alto" fetchpriority="high">
+  <div class="copy">
+    <h1 appReveal="words">{{ artista.nombre }}</h1>
+    <p appReveal="rise">{{ artista.oficio }}</p>
+    <div class="actions" appReveal="rise">
+      @if (canciones.length) {
+        <button type="button" class="btn btn-solid" (click)="player.play(canciones[0], canciones)">Escuchar</button>
+      }
+      @for (red of artista.redes; track red.nombre) {
+        <a class="btn btn-line red" [href]="red.url" target="_blank" rel="noopener"
+          [attr.aria-label]="red.nombre + ' de ' + artista.nombre">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path [attr.d]="iconos[red.nombre]" /></svg>
+        </a>
+      }
+      @if (pendientes && !tieneInstagram) {
+        <span class="btn red falta" role="img" aria-label="Instagram (pendiente)">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path [attr.d]="iconos.Instagram" /></svg>
+        </span>
+      }
+    </div>
+  </div>
+</section>
+
+@if (canciones.length) {
+  <section class="musica" [class.con-fotos]="artista.fotosMusica.length || pendientes">
+    <ng-container [ngTemplateOutlet]="collage" [ngTemplateOutletContext]="{ $implicit: artista.fotosMusica }" />
+    <h2 class="title" appReveal="words">Música</h2>
+    <ul class="canciones">
+      @for (cancion of canciones; track cancion.id) {
+        <li appReveal="rise"><app-music-card [track]="cancion" [queue]="canciones" /></li>
+      }
+    </ul>
+  </section>
+}
+
+<ng-container [ngTemplateOutlet]="collage" [ngTemplateOutletContext]="{ $implicit: artista.fotos }" />
+
+<!-- Dos collages: uno detrás de las canciones y otro debajo. -->
+<ng-template #collage let-fotos>
+  @if (fotos.length || pendientes) {
+    <ul class="collage" [attr.aria-label]="'Fotos de ' + artista.nombre">
+      @for (foto of fotos; track foto.archivo) {
+        <li><img [style.object-position-x]="foto.foco" [src]="fotoUrl(foto)" [alt]="foto.alt" [width]="foto.ancho" [height]="foto.alto" loading="lazy"></li>
+      } @empty {
+        @for (n of [1, 2, 3, 4]; track n) { <li class="hueco">Foto {{ n }} (pendiente)</li> }
+      }
+    </ul>
+  }
+</ng-template>
+
+@if (artista.historia.length || pendientes) {
+  <section class="historia">
+    <h2 class="title" appReveal="words">Historia</h2>
+    <div>
+      @for (parrafo of artista.historia; track $index) {
+        <p appReveal="light">{{ parrafo }}</p>
+      } @empty {
+        <p class="falta">Aquí va la historia de {{ artista.nombre }} (pendiente)</p>
+      }
+    </div>
+  </section>
+}
+
+<div class="volver"><a class="btn btn-line" routerLink="/" fragment="artistas">Volver a Artistas</a></div>
