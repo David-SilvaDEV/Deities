@@ -20,7 +20,7 @@ describe('Deities', () => {
   });
 
   for (const [ruta, titulo] of [
-    ['/', 'La identidad no se impone. Se revela.'],
+    ['/', 'Música hecha a nuestra imagen.'],
     ['/music', 'Música'],
     ['/nosotros', 'Nosotros'],
     ['/contacto', 'Contacto'],
