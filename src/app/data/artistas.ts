@@ -47,7 +47,7 @@ export const ARTISTAS: readonly Artista[] = [
     slug: 'vimok',
     nombre: 'Vimok',
     oficio: 'Productor',
-    retrato: { archivo: 'vimok.webp', ancho: 900, alto: 900, alt: 'Retrato de Vimok', foco: '22%' },
+    retrato: { archivo: 'vimok.webp', ancho: 900, alto: 900, alt: 'Retrato de Vimok', foco: '6%' },
     historia: [],
     fotos: [],
     redes: [],
