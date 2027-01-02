@@ -91,7 +91,8 @@ export class Lanzamiento {
           width: '100%',
           height: '100%',
           videoId: this.video.youtube,
-          playerVars: { mute: 1, playsinline: 1, rel: 0 },
+          // Sin controles de YouTube: quedarían cortados por la franja. Un toque en el video lo pausa.
+          playerVars: { mute: 1, controls: 0, playsinline: 1, rel: 0 },
           events: {
             onReady: () => {
               if (this.destroyed) return;
