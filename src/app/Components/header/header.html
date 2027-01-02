@@ -32,8 +32,8 @@
 </header>
 
 <nav id="menu" class="sheet" aria-label="Menú" [class.open]="open()" [inert]="!open()">
-  <a class="display" routerLink="/" fragment="artistas" (click)="close()">Artistas</a>
-  <a class="display" routerLink="/music" (click)="close()">Música</a>
-  <a class="display" routerLink="/nosotros" (click)="close()">Nosotros</a>
-  <a class="display" routerLink="/contacto" (click)="close()">Contacto</a>
+  <a routerLink="/" fragment="artistas" (click)="close()">Artistas</a>
+  <a routerLink="/music" (click)="close()">Música</a>
+  <a routerLink="/nosotros" (click)="close()">Nosotros</a>
+  <a routerLink="/contacto" (click)="close()">Contacto</a>
 </nav>
