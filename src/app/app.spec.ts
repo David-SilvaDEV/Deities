@@ -43,7 +43,7 @@ describe('Deities', () => {
     expect(player.current()?.artist).toContain('Dael Santos');
     expect(player.queue().every((t) => t.artist.includes('Dael Santos'))).toBe(true);
     expect(harness.fixture.nativeElement.querySelectorAll('app-music-card').length).toBe(player.queue().length);
-    expect(harness.fixture.nativeElement.querySelector('.volver').getAttribute('href')).toBe('/#artistas');
+    expect(harness.fixture.nativeElement.querySelector('.volver a').getAttribute('href')).toBe('/#artistas');
   });
 
   it('cada filtro de artista devuelve solo sus canciones', () => {

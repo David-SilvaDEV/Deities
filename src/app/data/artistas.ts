@@ -1,3 +1,5 @@
+import { ICONOS } from './redes';
+
 export interface Foto {
   /** Archivo dentro de assets/Media/Img/perfiles/. */
   archivo: string;
@@ -10,7 +12,7 @@ export interface Foto {
 }
 
 export interface Red {
-  nombre: string;
+  nombre: keyof typeof ICONOS;
   url: string;
 }
 

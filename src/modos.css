@@ -17,8 +17,13 @@ html:not([data-modo='claro']) .plate img[src] { filter: grayscale(1) contrast(1.
 
 /* En su página, el artista despierta: la foto pasa de gris a color. */
 html:not([data-modo='claro']) app-pagina-artista .top img { filter: contrast(1.08) brightness(0.94); animation: despertar 2.2s 0.5s ease-in-out both; }
+/* Música sobre la foto: textos más claros (o más oscuros) que en el resto de la web, para que se lean. */
+app-pagina-artista .obra { --stone: var(--soft); --bronze: #e0bb86; --foto: 0.42; }
+app-pagina-artista .fondo img { filter: grayscale(1) contrast(1.1) brightness(0.85); }
 
 /* Claro */
+html[data-modo='claro'] app-pagina-artista .obra { --bronze: #6a4912; --foto: 0.3; }
+html[data-modo='claro'] app-pagina-artista .fondo img { filter: grayscale(0.5) brightness(1.15); }
 html[data-modo='claro'] .hero .sky {
   background:
     url('./assets/Media/Img/modos/nubes.webp') 50% 100% / cover,

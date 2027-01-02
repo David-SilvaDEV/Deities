@@ -9,47 +9,47 @@
         <button type="button" class="btn btn-solid" (click)="player.play(canciones[0], canciones)">Escuchar</button>
       }
       @for (red of artista.redes; track red.nombre) {
-        <a class="btn btn-line" [href]="red.url" target="_blank" rel="noopener"
-          [attr.aria-label]="red.nombre + ' de ' + artista.nombre">{{ red.nombre }}</a>
+        <a class="btn btn-line red" [href]="red.url" target="_blank" rel="noopener"
+          [attr.aria-label]="red.nombre + ' de ' + artista.nombre">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path [attr.d]="iconos[red.nombre]" /></svg>
+        </a>
       }
-      @if (pendientes) { <span class="btn falta">Instagram, TikTok… (pendiente)</span> }
+      @if (pendientes && !tieneInstagram) {
+        <span class="btn red falta" role="img" aria-label="Instagram (pendiente)">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path [attr.d]="iconos.Instagram" /></svg>
+        </span>
+      }
     </div>
   </div>
 </section>
 
-<!-- Las fotos van entre las canciones: en el computador, a su lado; en el celular, a mitad de la lista. -->
-@if (canciones.length || artista.fotos.length || pendientes) {
-  <section>
-    @if (canciones.length) { <h2 class="title" appReveal="words">Música</h2> }
-    <div class="obra" [class.sola]="!canciones.length || !(artista.fotos.length || pendientes)">
-      @if (canciones.length) {
-        <ul class="canciones">
-          @for (cancion of canciones.slice(0, 4); track cancion.id) {
-            <li appReveal="rise"><app-music-card [track]="cancion" [queue]="canciones" /></li>
-          }
-        </ul>
-      }
-      @if (artista.fotos.length || pendientes) {
-        <ul class="fotos" tabindex="0" [attr.aria-label]="'Fotos de ' + artista.nombre">
-          @for (foto of artista.fotos; track foto.archivo) {
-            <li [style.--r]="foto.ancho / foto.alto">
-              <img appReveal="curtain" [src]="fotoUrl(foto)" [alt]="foto.alt" [width]="foto.ancho" [height]="foto.alto" loading="lazy">
-            </li>
-          } @empty {
-            @for (r of [0.8, 1.5, 0.8, 1.5]; track $index) {
-              <li class="falta" [style.--r]="r">Foto (pendiente)</li>
-            }
-          }
-        </ul>
-      }
-      @if (canciones.length > 4) {
-        <ul class="canciones">
-          @for (cancion of canciones.slice(4); track cancion.id) {
-            <li appReveal="rise"><app-music-card [track]="cancion" [queue]="canciones" /></li>
-          }
-        </ul>
-      }
+@if (canciones.length) {
+  <section class="obra">
+    <!-- Las fotos se quedan quietas detrás y cambian al bajar: a cada una le toca un tramo. -->
+    <div class="fondo" aria-hidden="true">
+      <div>
+        @for (foto of fondo; track foto.archivo) {
+          <img [class.activa]="$index === activa()" [style.object-position-x]="foto.foco" [src]="fotoUrl(foto)" alt="" [width]="foto.ancho" [height]="foto.alto">
+        }
+      </div>
+      @for (foto of fondo; track foto.archivo) { <span #tramo></span> }
     </div>
+    <h2 class="title" appReveal="words">Música</h2>
+    <ul>
+      @for (cancion of canciones; track cancion.id) {
+        <li appReveal="rise"><app-music-card [track]="cancion" [queue]="canciones" /></li>
+      }
+    </ul>
+  </section>
+} @else if (artista.fotos.length) {
+  <section>
+    <ul class="fotos" tabindex="0" [attr.aria-label]="'Fotos de ' + artista.nombre">
+      @for (foto of artista.fotos; track foto.archivo) {
+        <li [style.--r]="foto.ancho / foto.alto">
+          <img appReveal="curtain" [src]="fotoUrl(foto)" [alt]="foto.alt" [width]="foto.ancho" [height]="foto.alto" loading="lazy">
+        </li>
+      }
+    </ul>
   </section>
 }
 
@@ -66,7 +66,4 @@
   </section>
 }
 
-<a class="volver" routerLink="/" fragment="artistas">
-  <span class="pista">Hay más creadores</span>
-  <span class="title">Volver a Artistas</span>
-</a>
+<div class="volver"><a class="btn btn-line" routerLink="/" fragment="artistas">Volver a Artistas</a></div>
