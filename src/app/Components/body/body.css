@@ -40,8 +40,6 @@ h1 { max-width: 5.4em; font-size: clamp(3.25rem, min(17.5vw, 15svh), 10rem); }
 /* Música */
 .music { padding-block: 0 var(--section); }
 .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; padding-inline: var(--gutter); }
-.name { display: flex; align-items: baseline; gap: clamp(0.875rem, 1.6vw, 1.5rem); }
-.name p { text-wrap: balance; font-size: clamp(0.875rem, 1.1vw, 1.0625rem); line-height: 1.35; color: var(--stone); }
 .head .link { padding-block: 0.6rem; }
 .shelf {
   display: grid;
