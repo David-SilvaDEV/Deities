@@ -3,14 +3,17 @@
   <p appReveal="rise">Creadores renacidos</p>
 </div>
 <ul>
-  @for (artista of artistas; track artista.nombre) {
+  @for (artista of artistas; track artista.slug) {
     <li>
-      <div class="plate" appReveal="curtain">
-        <img [src]="'./assets/Media/Img/perfiles/' + artista.foto" [alt]="'Retrato de ' + artista.nombre"
-          [width]="artista.ancho" [height]="artista.alto" loading="lazy">
-      </div>
-      <h3 appReveal="rise">{{ artista.nombre }}</h3>
-      <p appReveal="rise">{{ artista.oficio }}</p>
+      <a [routerLink]="['/artistas', artista.slug]" [attr.aria-label]="'Conocer a ' + artista.nombre">
+        <div class="plate" appReveal="curtain">
+          <img [src]="fotoUrl(artista.retrato)" [alt]="artista.retrato.alt"
+            [width]="artista.retrato.ancho" [height]="artista.retrato.alto" loading="lazy">
+        </div>
+        <h3 appReveal="rise">{{ artista.nombre }}</h3>
+        <p appReveal="rise">{{ artista.oficio }}</p>
+        <p class="ver" appReveal="rise">Conocer más</p>
+      </a>
     </li>
   }
 </ul>

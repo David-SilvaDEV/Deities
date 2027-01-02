@@ -31,6 +31,7 @@
 
 /* Movimientos de los componentes. Van aquí porque Angular cambia el nombre de los @keyframes de cada
    componente y, al comprimir, no corrige los usos dentro de @supports: la animación no arrancaba. */
+@keyframes despertar { from { filter: grayscale(1) contrast(1.3) brightness(0.5); } }
 @keyframes open { from { --lr: 0px; } }
 @keyframes wander {
   0%, 100% { --lx: 58%; --ly: 34%; }

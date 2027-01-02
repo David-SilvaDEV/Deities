@@ -25,6 +25,8 @@ describe('Deities', () => {
     ['/music', 'Música'],
     ['/nosotros', 'Nosotros'],
     ['/contacto', 'Contacto'],
+    ['/artistas/dael-santos', 'Dael Santos'],
+    ['/artistas/vimok', 'Vimok'],
   ]) {
     it(`muestra ${ruta} con un único h1`, async () => {
       const harness = await RouterTestingHarness.create(ruta);
@@ -33,6 +35,14 @@ describe('Deities', () => {
       expect(titulos[0].textContent).toContain(titulo);
     });
   }
+
+  it('la página de un artista solo pone en cola sus canciones', async () => {
+    const harness = await RouterTestingHarness.create('/artistas/dael-santos');
+    harness.fixture.nativeElement.querySelector('.actions button').click();
+    const player = TestBed.inject(PlayerService);
+    expect(player.current()?.artist).toContain('Dael Santos');
+    expect(player.queue().every((t) => t.artist.includes('Dael Santos'))).toBe(true);
+  });
 
   it('cada filtro de artista devuelve solo sus canciones', () => {
     const music = TestBed.createComponent(MusicComponent).componentInstance;

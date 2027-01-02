@@ -15,6 +15,9 @@ html:not([data-modo='claro']) :is(.about, .top) img { filter: contrast(1.14) bri
 html:not([data-modo='claro']) .plate img[src] { filter: grayscale(1) contrast(1.18) brightness(0.92); }
 @media (hover: hover) { html:not([data-modo='claro']) li:hover .plate img[src] { filter: none; } }
 
+/* En su página, el artista despierta: la foto pasa de gris a color. */
+html:not([data-modo='claro']) app-pagina-artista .top img { filter: contrast(1.08) brightness(0.94); animation: despertar 2.2s 0.5s ease-in-out both; }
+
 /* Claro */
 html[data-modo='claro'] .hero .sky {
   background:

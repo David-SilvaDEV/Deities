@@ -1,0 +1,55 @@
+export interface Foto {
+  /** Archivo dentro de assets/Media/Img/perfiles/. */
+  archivo: string;
+  ancho: number;
+  alto: number;
+  /** Qué se ve en la foto, para quien no puede verla. */
+  alt: string;
+}
+
+export interface Red {
+  nombre: string;
+  url: string;
+}
+
+export interface Artista {
+  /** Dirección de su página: /artistas/<slug>. */
+  slug: string;
+  nombre: string;
+  oficio: string;
+  retrato: Foto;
+  /** Un texto por párrafo. */
+  historia: readonly string[];
+  fotos: readonly Foto[];
+  redes: readonly Red[];
+}
+
+/**
+ * Artistas del inicio; cada uno tiene su página.
+ * Lo que esté vacío no sale en la web publicada; en desarrollo se marca como pendiente.
+ */
+export const ARTISTAS: readonly Artista[] = [
+  {
+    slug: 'dael-santos',
+    nombre: 'Dael Santos',
+    oficio: 'R&B, soul y urbano',
+    retrato: { archivo: 'dael-santos.webp', ancho: 621, alto: 616, alt: 'Retrato de Dael Santos' },
+    historia: [],
+    fotos: [],
+    redes: [
+      { nombre: 'Spotify', url: 'https://open.spotify.com/artist/5zO32iS3BGT5PFtAun3nEK' },
+      { nombre: 'YouTube', url: 'https://www.youtube.com/@DaelSantosMusic' },
+    ],
+  },
+  {
+    slug: 'vimok',
+    nombre: 'Vimok',
+    oficio: 'Productor',
+    retrato: { archivo: 'vimok.webp', ancho: 900, alto: 900, alt: 'Retrato de Vimok' },
+    historia: [],
+    fotos: [],
+    redes: [],
+  },
+];
+
+export const fotoUrl = (foto: Foto) => `./assets/Media/Img/perfiles/${foto.archivo}`;
