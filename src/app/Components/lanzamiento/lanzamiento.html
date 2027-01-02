@@ -12,19 +12,13 @@
 <div #frame class="frame">
   <div class="screen" appReveal="focus">
     <!-- Queda debajo del video: se ve mientras carga o si YouTube no responde. -->
-    <a [href]="url" target="_blank" rel="noopener" [attr.aria-label]="'Ver ' + video.nombre + ' en YouTube'">
+    <a [href]="url" target="_blank" rel="noopener" aria-label="Ver el video en YouTube">
       <img [src]="poster" alt="" width="480" height="360" loading="lazy">
     </a>
     <div #host class="host"></div>
   </div>
 </div>
 
-<div class="row info">
-  <div appReveal="focus">
-    <h3>{{ video.nombre }}</h3>
-    <p>{{ video.artista }}</p>
-  </div>
-  <div appReveal="focus">
-    <a class="btn btn-line" [href]="url" target="_blank" rel="noopener">Ver en YouTube</a>
-  </div>
+<div class="more" appReveal="focus">
+  <a class="btn btn-line" [href]="url" target="_blank" rel="noopener">Ver en YouTube</a>
 </div>
