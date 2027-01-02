@@ -57,7 +57,10 @@
 .sheet.open { clip-path: inset(0); visibility: visible; transition: clip-path 0.4s var(--ease); }
 .sheet a {
   padding-block: 0.8rem;
-  font-size: clamp(2.75rem, 14vw, 4rem);
+  font-size: clamp(1.75rem, 9vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
 }
 
 @media (min-width: 48rem) {
