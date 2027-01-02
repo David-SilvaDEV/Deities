@@ -9,7 +9,7 @@ const IMAGENES = {
   contacto: { oscuro: 'contacto.webp', claro: 'modos/contacto-claro.webp' },
   pie: { oscuro: 'footer/david.webp', claro: 'modos/david-claro.webp' },
 };
-const FONDO: Record<Modo, string> = { oscuro: '#050505', claro: '#a9c9e2' };
+const FONDO: Record<Modo, string> = { oscuro: '#050505', claro: '#fdfcfa' };
 
 /** Oscuro: deidades urbanas. Claro: deidades del cielo. Los colores de cada uno están en styles.css. */
 @Injectable({ providedIn: 'root' })

@@ -32,19 +32,19 @@
 
 /* Modo claro: los mismos nombres, a plena luz. --ink es siempre el fondo e --ivory el texto. */
 [data-modo='claro'] {
-  --ink: #f6f9fc;
+  --ink: #fdfcfa;
   --ink-raised: #ffffff;
-  --line: #cbd8e4;
-  --ivory: #14212d;
-  --stone: #4d6072;
-  --bronze: #855a1f;
-  --bronze-deep: #b98d4f;
-  --soft: #2f4253;
-  --edge: #5d7387;
-  --edge-dim: #a9bccd;
-  --bar-bg: rgb(246 249 252 / 0.72);
-  --shadow: rgb(40 70 100 / 0.28);
-  --accent: #855a1f;
+  --line: #e3dbcd;
+  --ivory: #1d1913;
+  --stone: #6a6154;
+  --bronze: #86601f;
+  --bronze-deep: #c39a4e;
+  --soft: #453d32;
+  --edge: #a5854f;
+  --edge-dim: #d2c3a6;
+  --bar-bg: rgb(253 252 250 / 0.72);
+  --shadow: rgb(90 70 35 / 0.28);
+  --accent: #86601f;
   color-scheme: light;
 }
 
