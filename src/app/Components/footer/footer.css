@@ -34,4 +34,3 @@ nav a:hover { color: var(--bronze); }
 @supports (animation-timeline: view()) {
   .art img { animation: arrive linear both; animation-timeline: view(); animation-range: entry; }
 }
-@keyframes arrive { from { translate: 0 -18%; scale: 1.2; } }

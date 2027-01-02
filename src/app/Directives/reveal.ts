@@ -5,10 +5,11 @@ import { Directive, ElementRef, OnDestroy, afterNextRender, effect, inject, inpu
  * - letters: igual, letra por letra.
  * - rise / slide: entra desde abajo o desde la derecha.
  * - curtain: la imagen se descubre como un telón.
+ * - focus: aparece en su sitio, de borroso a nítido.
  * - light: cada palabra se ilumina según avanza el scroll.
  * - none: sin animación, visible de inmediato.
  */
-export type RevealKind = 'words' | 'letters' | 'rise' | 'slide' | 'curtain' | 'light' | 'none';
+export type RevealKind = 'words' | 'letters' | 'rise' | 'slide' | 'curtain' | 'focus' | 'light' | 'none';
 
 const STEP = 90;
 const MAX_STEPS = 6;

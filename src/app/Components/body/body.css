@@ -19,13 +19,6 @@
 .dim { opacity: 0.36; }
 .lit { filter: brightness(1.55); mask-image: radial-gradient(circle var(--lr) at var(--lx) var(--ly), #000 25%, transparent); }
 
-@keyframes open { from { --lr: 0px; } }
-@keyframes wander {
-  0%, 100% { --lx: 58%; --ly: 34%; }
-  30% { --lx: 24%; --ly: 26%; }
-  65% { --lx: 72%; --ly: 66%; }
-}
-
 .copy { position: relative; width: 100%; padding: 50svh var(--gutter) clamp(2.5rem, 8svh, 6rem); }
 h1 { max-width: 11ch; font-size: clamp(2.5rem, min(11.5vw, 12svh), 6rem); letter-spacing: -0.04em; line-height: 0.98; }
 .copy p { margin-top: 1.25rem; font-size: clamp(1.125rem, 1.6vw, 1.375rem); color: #d3ccbf; }
@@ -79,8 +72,8 @@ h1 { max-width: 11ch; font-size: clamp(2.5rem, min(11.5vw, 12svh), 6rem); letter
   .about > div { padding-block: 3rem; padding-left: clamp(1.5rem, 4vw, 4rem); }
 }
 
-/* Al bajar, la luz termina de revelar las estatuas y lo que sigue sube por encima. */
-app-lanzamiento, app-artis { position: relative; background: var(--ink); }
+/* Al bajar, la luz termina de revelar las estatuas y de ahí se abre la sección del video. */
+app-artis { position: relative; background: var(--ink); }
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
     .hero:not(.waiting) .art {
@@ -90,26 +83,11 @@ app-lanzamiento, app-artis { position: relative; background: var(--ink); }
     }
     .hero:not(.waiting) .art.held { animation-name: open, none, flood; }
     .copy { animation: leave linear forwards; animation-timeline: scroll(root); animation-range: 0 60svh; }
-    app-lanzamiento::before {
-      content: '';
-      position: absolute;
-      inset: auto 0 100%;
-      height: 35svh;
-      background: linear-gradient(transparent, var(--ink));
-      pointer-events: none;
-      animation: veil linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 35svh;
-    }
     /* En pantallas muy bajas la portada no cabe entera y debe poder recorrerse. */
     @media (min-height: 34rem) { .hero { position: sticky; top: 0; } }
   }
 }
-@keyframes flood { to { --lr: 130vmax; scale: 1.1; } }
-@keyframes leave { to { opacity: 0; translate: 0 -14svh; } }
-@keyframes veil { from { opacity: 0; } }
 
 @supports (animation-timeline: view()) {
   .about img { animation: drift linear both; animation-timeline: view(); }
 }
-@keyframes drift { from { translate: 0 6%; } to { translate: 0 -6%; } }

@@ -26,6 +26,8 @@
 @property --lx { syntax: '<percentage>'; inherits: true; initial-value: 58%; }
 @property --ly { syntax: '<percentage>'; inherits: true; initial-value: 34%; }
 @property --lr { syntax: '<length>'; inherits: true; initial-value: 340px; }
+/* Apertura de la sección del video. */
+@property --iris { syntax: '<length>'; inherits: true; initial-value: 0px; }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 

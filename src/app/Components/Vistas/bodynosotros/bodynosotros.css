@@ -26,4 +26,3 @@ p + p { margin-top: clamp(3rem, 9vw, 7rem); }
 @supports (animation-timeline: scroll()) {
   .top img { animation: recede linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
 }
-@keyframes recede { to { translate: 0 14%; scale: 1.15; } }

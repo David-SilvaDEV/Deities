@@ -3,7 +3,7 @@
  * Para cambiarlo cuando salga algo nuevo basta con editar estas líneas.
  */
 export const LANZAMIENTO = {
-  seccion: 'Últimos lanzamientos',
+  seccion: 'Revelaciones',
   nombre: 'Me Sobran Ganas',
   artista: 'Dael Santos & Deivy Wills',
   /** Lo que va después de "v=" en el enlace de YouTube. */

@@ -25,4 +25,3 @@ p { margin-top: 0.4rem; font-size: 1.125rem; color: var(--stone); }
 @supports (animation-timeline: view()) {
   .plate img { animation: depth linear both; animation-timeline: view(); }
 }
-@keyframes depth { from { translate: 0 -6%; scale: 1.14; } to { translate: 0 6%; scale: 1.14; } }
