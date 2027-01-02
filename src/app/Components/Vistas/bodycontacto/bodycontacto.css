@@ -34,4 +34,3 @@ p { margin-top: 1.25rem; color: #d3ccbf; font-size: 1.125rem; }
 @supports (animation-timeline: view()) {
   section:not(.page) img { animation: drift linear both; animation-timeline: view(); }
 }
-@keyframes drift { from { translate: 0 6%; } to { translate: 0 -6%; } }
