@@ -5,6 +5,8 @@ export interface Foto {
   alto: number;
   /** Qué se ve en la foto, para quien no puede verla. */
   alt: string;
+  /** Dónde está la cara, de izquierda a derecha, para no cortarla en el celular. Sin esto, al centro. */
+  foco?: string;
 }
 
 export interface Red {
@@ -45,7 +47,7 @@ export const ARTISTAS: readonly Artista[] = [
     slug: 'vimok',
     nombre: 'Vimok',
     oficio: 'Productor',
-    retrato: { archivo: 'vimok.webp', ancho: 900, alto: 900, alt: 'Retrato de Vimok' },
+    retrato: { archivo: 'vimok.webp', ancho: 900, alto: 900, alt: 'Retrato de Vimok', foco: '22%' },
     historia: [],
     fotos: [],
     redes: [],

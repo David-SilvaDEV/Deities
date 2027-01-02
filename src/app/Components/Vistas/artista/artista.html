@@ -1,5 +1,5 @@
 <section class="top">
-  <img [src]="fotoUrl(artista.retrato)" [alt]="artista.retrato.alt"
+  <img [style.object-position-x]="artista.retrato.foco" [src]="fotoUrl(artista.retrato)" [alt]="artista.retrato.alt"
     [width]="artista.retrato.ancho" [height]="artista.retrato.alto" fetchpriority="high">
   <div class="copy">
     <h1 appReveal="words">{{ artista.nombre }}</h1>
