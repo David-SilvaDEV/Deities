@@ -24,6 +24,9 @@ export interface Artista {
   retrato: Foto;
   /** Un texto por párrafo. */
   historia: readonly string[];
+  /** Collage detrás de las canciones; lo ideal son 4, horizontales. */
+  fotosMusica: readonly Foto[];
+  /** Collage debajo de la música; horizontales y en número par. */
   fotos: readonly Foto[];
   redes: readonly Red[];
 }
@@ -39,6 +42,7 @@ export const ARTISTAS: readonly Artista[] = [
     oficio: 'R&B, soul y urbano',
     retrato: { archivo: 'dael-santos.webp', ancho: 621, alto: 616, alt: 'Retrato de Dael Santos' },
     historia: [],
+    fotosMusica: [],
     fotos: [],
     redes: [
       { nombre: 'Spotify', url: 'https://open.spotify.com/artist/5zO32iS3BGT5PFtAun3nEK' },
@@ -51,6 +55,7 @@ export const ARTISTAS: readonly Artista[] = [
     oficio: 'Productor',
     retrato: { archivo: 'vimok.webp', ancho: 900, alto: 900, alt: 'Retrato de Vimok', foco: '6%' },
     historia: [],
+    fotosMusica: [],
     fotos: [],
     redes: [],
   },

@@ -24,7 +24,8 @@
 </section>
 
 @if (canciones.length) {
-  <section>
+  <section class="musica" [class.con-fotos]="artista.fotosMusica.length || pendientes">
+    <ng-container [ngTemplateOutlet]="collage" [ngTemplateOutletContext]="{ $implicit: artista.fotosMusica }" />
     <h2 class="title" appReveal="words">Música</h2>
     <ul class="canciones">
       @for (cancion of canciones; track cancion.id) {
@@ -34,15 +35,20 @@
   </section>
 }
 
-@if (artista.fotos.length || pendientes) {
-  <ul class="collage" [attr.aria-label]="'Fotos de ' + artista.nombre">
-    @for (foto of artista.fotos; track foto.archivo) {
-      <li><img appReveal="curtain" [style.object-position-x]="foto.foco" [src]="fotoUrl(foto)" [alt]="foto.alt" [width]="foto.ancho" [height]="foto.alto" loading="lazy"></li>
-    } @empty {
-      @for (n of [1, 2, 3, 4]; track n) { <li class="hueco">Foto {{ n }} (pendiente)</li> }
-    }
-  </ul>
-}
+<ng-container [ngTemplateOutlet]="collage" [ngTemplateOutletContext]="{ $implicit: artista.fotos }" />
+
+<!-- Dos collages: uno detrás de las canciones y otro debajo. -->
+<ng-template #collage let-fotos>
+  @if (fotos.length || pendientes) {
+    <ul class="collage" [attr.aria-label]="'Fotos de ' + artista.nombre">
+      @for (foto of fotos; track foto.archivo) {
+        <li><img [style.object-position-x]="foto.foco" [src]="fotoUrl(foto)" [alt]="foto.alt" [width]="foto.ancho" [height]="foto.alto" loading="lazy"></li>
+      } @empty {
+        @for (n of [1, 2, 3, 4]; track n) { <li class="hueco">Foto {{ n }} (pendiente)</li> }
+      }
+    </ul>
+  }
+</ng-template>
 
 @if (artista.historia.length || pendientes) {
   <section class="historia">

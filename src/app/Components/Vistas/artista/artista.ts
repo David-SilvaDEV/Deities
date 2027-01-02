@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, inject, isDevMode } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Reveal } from '../../../Directives/reveal';
@@ -9,7 +10,7 @@ import { MusicCard } from '../../music-card/music-card';
 
 @Component({
   selector: 'app-pagina-artista',
-  imports: [Reveal, RouterLink, MusicCard],
+  imports: [NgTemplateOutlet, Reveal, RouterLink, MusicCard],
   templateUrl: './artista.html',
   styleUrl: './artista.css',
 })
